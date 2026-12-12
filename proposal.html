@@ -29,9 +29,6 @@ window.PROPOSAL_CONFIG = {
   /* GoCardless mandate link. Leave "" and the direct debit step is skipped. */
   directDebitUrl: "https://pay.gocardless.com/BRT00034PR8QASV",
 
-  /* Booked at the end */
-  onboardingCallUrl: "https://calendly.com/expandaccounts/onboarding-call",
-
   /* Web3Forms, same account as the other two pages */
   leadWebhook:  "https://api.web3forms.com/submit",
   web3formsKey: "2784549c-10f7-4a7e-b695-2d73fe1d3077",
@@ -452,12 +449,11 @@ footer{
 
     <section>
       <div class="section-title">What happens next</div>
-      <h2>Four steps and you are on board</h2>
+      <h2>Three steps and you are on board</h2>
       <div class="steps">
         <div class="step"><b>Sign below</b><span>Takes about ten seconds. It confirms the service and the fee, nothing more.</span></div>
         <div class="step"><b>Fill in your details</b><span>One short form so we can write to your old accountant and register as your agent.</span></div>
         <div class="step" id="step_dd"><b>Set up your direct debit</b><span>Takes a minute. Nothing is taken until your first monthly fee is due.</span></div>
-        <div class="step"><b>Book your onboarding call</b><span>Twenty minutes. We get you set up on Xero and Dext and agree what we need from you each month.</span></div>
       </div>
     </section>
 
@@ -670,7 +666,7 @@ footer{
       <div class="panel" style="text-align:center">
         <a class="btn" id="dd_go" href="#" target="_blank" rel="noopener">Set up the direct debit</a>
         <div id="dd_after" class="hide">
-          <button class="btn ghost" id="dd_done" style="margin-top:12px">Done, book my call</button>
+          <button class="btn ghost" id="dd_done" style="margin-top:12px">Done, I have set it up</button>
         </div>
         <p style="color:var(--muted);font-size:13px;margin:16px 0 0">Opens in a new tab. Come back here when you are finished.</p>
       </div>
@@ -678,13 +674,12 @@ footer{
 
     <!-- DONE -->
     <section id="sec_done" class="hide">
-      <div class="section-title">Last step</div>
-      <h2>Book your onboarding call</h2>
-      <p class="lede">That is the paperwork finished. Last thing: grab a slot and we will get you set up.</p>
+      <div class="section-title">All done</div>
+      <h2>That is everything</h2>
+      <p class="lede">Your client manager will be in touch shortly to get you booked in and set up. Nothing else to do at your end.</p>
       <div class="panel" style="text-align:center">
-        <a class="btn" id="d_book" href="#" target="_blank" rel="noopener">Book the onboarding call</a>
-        <button class="btn ghost" id="d_print" style="margin-top:12px">Save a copy of your signed letter</button>
-        <p style="color:var(--muted);font-size:13px;margin:16px 0 0">A copy of everything has gone to Expand Accounts. We will be in touch either way.</p>
+        <button class="btn ghost" id="d_print">Save a copy of your signed letter</button>
+        <p style="color:var(--muted);font-size:13px;margin:16px 0 0">A copy of everything has gone to Expand Accounts.</p>
       </div>
     </section>
 
@@ -1457,7 +1452,6 @@ function initProposal(d){
   if (CFG.inviteEmail) {
     el('o_inviteText').textContent = 'Invite ' + CFG.inviteEmail + ' as a user and we will take it from there.';
   }
-  el('d_book').href = CFG.onboardingCallUrl || '#';
 
   /* Direct debit. No mandate link configured means no step, and the
      "four steps" list drops back to three. */
@@ -1477,7 +1471,7 @@ function initProposal(d){
     var h = document.querySelector('#sec_sign') && null;
     var heads = document.querySelectorAll('h2');
     Array.prototype.forEach.call(heads, function(x){
-      if (x.textContent.indexOf('Four steps') === 0) x.textContent = 'Three steps and you are on board';
+      if (x.textContent.indexOf('Three steps') === 0) x.textContent = 'Two steps and you are on board';
     });
   }
 }
