@@ -382,7 +382,12 @@ footer{
             <button id="b_copy" type="button">Copy</button>
           </div>
           <button class="btn dark" id="b_open" style="margin-bottom:10px">Open it now, for screen share</button>
-          <button class="btn ghost" id="b_email" style="margin-bottom:10px">Write the email in Outlook</button>
+          <button class="btn ghost" id="b_email" style="margin-bottom:6px">Write the email in Outlook</button>
+          <div style="text-align:center;margin-bottom:10px">
+            <button type="button" id="b_mailto"
+              style="border:0;background:none;padding:4px;cursor:pointer;font-family:inherit;
+                     font-size:12px;color:var(--muted);text-decoration:underline">Use my desktop mail app instead</button>
+          </div>
           <div id="b_draftWrap" class="hide">
             <div class="sub-h" style="margin-top:14px">The email</div>
             <div class="field"><input id="b_subject" type="text" readonly></div>
@@ -1308,16 +1313,26 @@ function initBuilder(){
     return e;
   }
 
+  function mailUrl(e){
+    return '?to=' + encodeURIComponent(e.to) +
+           '&subject=' + encodeURIComponent(e.subject) +
+           '&body=' + encodeURIComponent(e.body);
+  }
+
+  /* Outlook on the web. Does not depend on a mailto handler being
+     registered in Windows, which the new Outlook often does not do. */
   el('b_email').addEventListener('click', function(){
     if (!currentLink) return;
     var e = showDraft();
-    var href = 'mailto:' + encodeURIComponent(e.to) +
-      '?subject=' + encodeURIComponent(e.subject) +
-      '&body=' + encodeURIComponent(e.body);
-    /* A real anchor click is handled far more reliably than setting
-       location.href, which some browsers ignore for mailto. */
+    window.open('https://outlook.office.com/mail/deeplink/compose' + mailUrl(e), '_blank', 'noopener');
+  });
+
+  /* Fallback for whoever does have a desktop client wired up. */
+  el('b_mailto').addEventListener('click', function(){
+    if (!currentLink) return;
+    var e = showDraft();
     var a = document.createElement('a');
-    a.href = href;
+    a.href = 'mailto:' + encodeURIComponent(e.to) + mailUrl(e).replace('?to=' + encodeURIComponent(e.to) + '&', '?');
     a.style.display = 'none';
     document.body.appendChild(a);
     a.click();
