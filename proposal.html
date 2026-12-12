@@ -76,11 +76,14 @@ a{color:var(--green-dark)}
   justify-content:center;
 }
 .logo-wrap{
-  width:148px;height:56px;position:relative;overflow:hidden;
+  width:176px;height:66px;position:relative;overflow:hidden;
   mix-blend-mode:multiply;
 }
 .logo-wrap img{
-  position:absolute;left:0;top:-21px;width:148px;height:auto;display:block;
+  position:absolute;left:0;top:-26px;width:176px;height:auto;display:block;
+  /* the source is a screenshot, so its "white" is not quite #fff.
+     A touch of brightness clips it to pure white and the blend is seamless. */
+  filter:brightness(1.05);
 }
 .wordmark{
   font-family:'Varela Round',sans-serif;color:var(--ink);font-size:21px;letter-spacing:.5px;
@@ -1352,7 +1355,9 @@ function initProposal(d){
     v.setAttribute('preload','metadata');
     if (CFG.videoPoster) v.setAttribute('poster', CFG.videoPoster);
     v.src = CFG.videoUrl;
-    v.addEventListener('error', function(){ /* placeholder stays visible behind */ });
+    /* No file uploaded yet? Drop the whole section rather than leave the
+       client looking at an empty player. */
+    v.addEventListener('error', function(){ hide(el('sec_video')); });
     f.appendChild(v);
   } else {
     hide(el('sec_video'));
@@ -1412,7 +1417,8 @@ function initProposal(d){
   });
 
   if (d.e) el('s_email').value = d.e;
-  if (d.n) el('s_name').value = d.n;
+  /* The name field is their full legal name for the signature, so the
+     first name from the proposal is deliberately not prefilled. */
 
   el('s_name').addEventListener('input', function(){
     var val = this.value.trim();
