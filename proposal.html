@@ -22,6 +22,10 @@ window.PROPOSAL_CONFIG = {
   videoUrl:    "",
   videoPoster: "",
 
+  /* Address clients invite us to on their accounting software.
+     Leave "" and the form just says we will send it to them. */
+  inviteEmail: "",
+
   /* GoCardless mandate link. Leave "" and the direct debit step is skipped. */
   directDebitUrl: "https://pay.gocardless.com/BRT00034PR8QASV",
 
@@ -507,75 +511,122 @@ footer{
       <h2>Your details</h2>
       <p class="lede">This replaces the long onboarding pack. Only what we actually need. If you do not know something, leave it and we will chase it.</p>
 
-      <div class="notice warn">
-        Please do not put your Government Gateway user ID or password in here, and do not send ID documents through this form. We register as your agent through HMRC's own process and will tell you if we need anything else.
-      </div>
-
       <div class="panel">
         <form id="obForm">
 
-          <div class="sub-h" style="margin-top:0">The business</div>
+          <div class="sub-h" style="margin-top:0">The company</div>
           <div class="field">
-            <label for="o_regname">Registered company name</label>
+            <label for="o_regname">Registered company name at Companies House</label>
             <input id="o_regname" type="text" required>
           </div>
-          <div class="row">
-            <div class="field">
-              <label for="o_cono">Company number</label>
-              <input id="o_cono" type="text">
-            </div>
-            <div class="field">
-              <label for="o_yearend">Year end date</label>
-              <input id="o_yearend" type="text">
-            </div>
-          </div>
           <div class="field">
-            <label for="o_regaddr">Registered office address</label>
+            <label for="o_regaddr">Registered address <span class="hint">As it stands at Companies House. Tell us if it needs changing, plenty of people still have their old accountant's address on there.</span></label>
             <textarea id="o_regaddr"></textarea>
           </div>
-          <div class="field">
-            <label for="o_tradeaddr">Trading address <span class="hint">Only if different.</span></label>
-            <textarea id="o_tradeaddr"></textarea>
-          </div>
-          <div class="field">
-            <label for="o_trade">What the business does</label>
-            <input id="o_trade" type="text">
-          </div>
-          <div class="field">
-            <label for="o_utr">Company UTR <span class="hint">On any HMRC letter about Corporation Tax.</span></label>
-            <input id="o_utr" type="text">
-          </div>
-
-          <div class="sub-h">VAT, PAYE and CIS</div>
           <div class="row">
             <div class="field">
-              <label for="o_vatno">VAT number</label>
-              <input id="o_vatno" type="text">
+              <label for="o_email">Main email address</label>
+              <input id="o_email" type="email">
             </div>
             <div class="field">
-              <label for="o_vatscheme">VAT scheme</label>
-              <select id="o_vatscheme">
-                <option>Not registered</option>
-                <option>Standard, accrual</option>
-                <option>Standard, cash accounting</option>
-                <option>Flat rate</option>
+              <label for="o_phone">Main phone number</label>
+              <input id="o_phone" type="tel">
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="o_utr">Company UTR <span class="hint">Ten digits, on any HMRC letter about Corporation Tax.</span></label>
+              <input id="o_utr" type="text">
+            </div>
+            <div class="field">
+              <label for="o_auth">Companies House authentication code <span class="hint">Six characters. It was posted to your registered office. If you cannot find it we can request a new one, but it comes by post.</span></label>
+              <input id="o_auth" type="text">
+            </div>
+          </div>
+
+          <div class="sub-h">Directors</div>
+          <div id="o_dirs"></div>
+          <button type="button" class="btn ghost" id="o_adddir" style="margin-bottom:6px">Add another director</button>
+
+          <div class="sub-h">Your current accountant</div>
+          <div class="row">
+            <div class="field">
+              <label for="o_pafirm">Firm name</label>
+              <input id="o_pafirm" type="text">
+            </div>
+            <div class="field">
+              <label for="o_paname">Contact name</label>
+              <input id="o_paname" type="text">
+            </div>
+          </div>
+          <div class="field">
+            <label for="o_paemail">Email address</label>
+            <input id="o_paemail" type="email">
+          </div>
+          <label class="check">
+            <input id="o_clearance" type="checkbox">
+            <span>I authorise Expand Accounts to write to my current accountant for professional clearance and to request my records and tax history.</span>
+          </label>
+
+          <div class="sub-h">Your software</div>
+          <div class="field">
+            <label for="o_software">What software are you currently using</label>
+            <select id="o_software">
+              <option>Xero</option>
+              <option>QuickBooks</option>
+              <option>Sage</option>
+              <option>FreeAgent</option>
+              <option>Spreadsheets</option>
+              <option>Other</option>
+              <option>None</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="o_access">How would you like us to get access</label>
+            <select id="o_access">
+              <option value="invite">Invite us as a user, we will send you the address</option>
+              <option value="login">We will give you the login</option>
+              <option value="none">Not applicable</option>
+            </select>
+          </div>
+          <div id="o_inviteNote" class="notice">
+            <span id="o_inviteText">Send us the invite and we will take it from there.</span>
+          </div>
+          <div id="o_loginWrap" class="hide">
+            <div class="row">
+              <div class="field">
+                <label for="o_user">Username or email</label>
+                <input id="o_user" type="text" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="o_pass">Password</label>
+                <input id="o_pass" type="text" autocomplete="off">
+              </div>
+            </div>
+            <div class="field">
+              <label for="o_mfa">Does it ask you for an authentication code when you log in</label>
+              <select id="o_mfa">
+                <option>No</option>
+                <option>Yes</option>
                 <option>Not sure</option>
               </select>
             </div>
           </div>
-          <div class="row">
-            <div class="field">
-              <label for="o_payeref">PAYE reference</label>
-              <input id="o_payeref" type="text">
-            </div>
-            <div class="field">
-              <label for="o_aoref">Accounts Office reference</label>
-              <input id="o_aoref" type="text">
-            </div>
+
+          <div class="sub-h">HMRC</div>
+          <div class="field">
+            <label for="o_gg">Do you have a Government Gateway account for the business <span class="hint">We do not need the login. Your client manager will sort access with you.</span></label>
+            <select id="o_gg">
+              <option>Yes</option>
+              <option>No</option>
+              <option>Not sure</option>
+            </select>
           </div>
+
+          <div class="sub-h">CIS</div>
           <div class="row">
             <div class="field">
-              <label for="o_cisrole">CIS status</label>
+              <label for="o_cisrole">Are you a contractor or a subcontractor</label>
               <select id="o_cisrole">
                 <option>Contractor only</option>
                 <option>Subcontractor only</option>
@@ -595,64 +646,7 @@ footer{
             </div>
           </div>
 
-          <div class="sub-h">Directors and shareholders</div>
-          <div id="o_dirs"></div>
-          <button type="button" class="btn ghost" id="o_adddir" style="margin-bottom:6px">Add another director</button>
-
-          <div class="sub-h">Your current accountant</div>
-          <div class="row">
-            <div class="field">
-              <label for="o_pafirm">Firm name</label>
-              <input id="o_pafirm" type="text">
-            </div>
-            <div class="field">
-              <label for="o_paname">Contact name</label>
-              <input id="o_paname" type="text">
-            </div>
-          </div>
-          <div class="row">
-            <div class="field">
-              <label for="o_paemail">Email address</label>
-              <input id="o_paemail" type="email">
-            </div>
-            <div class="field">
-              <label for="o_paphone">Phone number</label>
-              <input id="o_paphone" type="tel">
-            </div>
-          </div>
-          <label class="check">
-            <input id="o_clearance" type="checkbox">
-            <span>I authorise Expand Accounts to write to my current accountant for professional clearance and to request my records and tax history.</span>
-          </label>
-
-          <div class="sub-h">Software</div>
-          <div class="row">
-            <div class="field">
-              <label for="o_software">Accounting software</label>
-              <select id="o_software">
-                <option>Xero</option>
-                <option>QuickBooks</option>
-                <option>Sage</option>
-                <option>FreeAgent</option>
-                <option>Spreadsheets</option>
-                <option>Other</option>
-                <option>None</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="o_subholder">Who pays for it</label>
-              <select id="o_subholder">
-                <option>We do</option>
-                <option>Our accountant does</option>
-                <option>Not sure</option>
-                <option>Not applicable</option>
-              </select>
-            </div>
-          </div>
-          <div class="field">
-            <label for="o_bank">Business bank <span class="hint">Name of the bank only. Never put account numbers in here.</span></label>
-            <input id="o_bank" type="text">
-          </div>
+          <div class="sub-h">Anything else</div>
           <div class="field">
             <label for="o_anything">Anything else we should know</label>
             <textarea id="o_anything"></textarea>
@@ -1445,6 +1439,9 @@ function initProposal(d){
   });
 
   buildDirectors();
+  if (CFG.inviteEmail) {
+    el('o_inviteText').textContent = 'Invite ' + CFG.inviteEmail + ' as a user and we will take it from there.';
+  }
   el('d_book').href = CFG.onboardingCallUrl || '#';
 
   /* Direct debit. No mandate link configured means no step, and the
@@ -1484,19 +1481,34 @@ function addDirector(){
   wrap.innerHTML =
     '<div style="font-size:12px;font-weight:600;color:var(--muted);margin-bottom:10px">Director ' + i + '</div>' +
     '<div class="row">' +
-      '<div class="field"><label>Full name</label><input type="text" data-d="name" autocomplete="off"></div>' +
-      '<div class="field"><label>Date of birth</label><input type="text" data-d="dob"></div>' +
+      '<div class="field"><label>Title</label><input type="text" data-d="title" autocomplete="off"></div>' +
+      '<div class="field"><label>First name</label><input type="text" data-d="first" autocomplete="off"></div>' +
     '</div>' +
     '<div class="row">' +
-      '<div class="field"><label>National Insurance number</label><input type="text" data-d="ni"></div>' +
-      '<div class="field"><label>Shareholding</label><input type="text" data-d="share"></div>' +
+      '<div class="field"><label>Middle name</label><input type="text" data-d="middle" autocomplete="off"></div>' +
+      '<div class="field"><label>Last name</label><input type="text" data-d="last" autocomplete="off"></div>' +
+    '</div>' +
+    '<div class="row">' +
+      '<div class="field"><label>Preferred name</label><input type="text" data-d="preferred" autocomplete="off"></div>' +
+      '<div class="field"><label>Date of birth</label><input type="text" data-d="dob" autocomplete="off"></div>' +
+    '</div>' +
+    '<div class="row">' +
+      '<div class="field"><label>National Insurance number</label><input type="text" data-d="ni" autocomplete="off"></div>' +
+      '<div class="field"><label>Personal UTR</label><input type="text" data-d="utr" autocomplete="off"></div>' +
+    '</div>' +
+    '<div class="row">' +
+      '<div class="field"><label>Companies House personal code</label><input type="text" data-d="chcode" autocomplete="off"></div>' +
+      '<div class="field"><label>Nationality</label><input type="text" data-d="nationality" autocomplete="off"></div>' +
     '</div>' +
     '<div class="field"><label>Home address</label><textarea data-d="addr"></textarea></div>' +
+    '<div class="field"><label>Previous address <span class="hint">Only if you have moved in the last three years.</span></label>' +
+      '<textarea data-d="prevaddr"></textarea></div>' +
     '<div class="row">' +
-      '<div class="field"><label>Personal UTR</label><input type="text" data-d="utr"></div>' +
-      '<div class="field"><label>Do we do their tax return</label>' +
-        '<select data-d="sa"><option>Yes</option><option>No</option><option>Not sure</option></select></div>' +
-    '</div>';
+      '<div class="field"><label>Email address</label><input type="email" data-d="email" autocomplete="off"></div>' +
+      '<div class="field"><label>Mobile number</label><input type="tel" data-d="mobile" autocomplete="off"></div>' +
+    '</div>' +
+    '<div class="field"><label>Do we do their Self Assessment</label>' +
+      '<select data-d="sa"><option>Yes</option><option>No</option><option>Not sure</option></select></div>';
   el('o_dirs').appendChild(wrap);
 }
 
@@ -1593,45 +1605,56 @@ document.addEventListener('submit', function(e){
   var btn = el('o_btn');
   btn.disabled = true; btn.textContent = 'Sending...';
 
+  var get = function(id){ var n = el(id); return n ? n.value.trim() : ''; };
+
   var dirs = [];
   Array.prototype.forEach.call(document.querySelectorAll('#o_dirs .dir'), function(w, i){
-    var o = { director: i + 1 };
+    var o = {};
     Array.prototype.forEach.call(w.querySelectorAll('[data-d]'), function(f){
       o[f.getAttribute('data-d')] = f.value.trim();
     });
-    if (o.name) dirs.push(o);
+    if (o.first || o.last) {
+      dirs.push(
+        [o.title, o.first, o.middle, o.last].filter(Boolean).join(' ') +
+        (o.preferred ? ' (goes by ' + o.preferred + ')' : '') +
+        '\n  DOB: ' + (o.dob || '-') +
+        '\n  NI: ' + (o.ni || '-') +
+        '\n  Personal UTR: ' + (o.utr || '-') +
+        '\n  Companies House personal code: ' + (o.chcode || '-') +
+        '\n  Nationality: ' + (o.nationality || '-') +
+        '\n  Email: ' + (o.email || '-') + '   Mobile: ' + (o.mobile || '-') +
+        '\n  Home address: ' + (o.addr || '-').replace(/\n/g, ', ') +
+        '\n  Previous address: ' + (o.prevaddr || 'none given').replace(/\n/g, ', ') +
+        '\n  We do their SA: ' + (o.sa || '-')
+      );
+    }
   });
 
-  var get = function(id){ var n = el(id); return n ? n.value.trim() : ''; };
+  var access = get('o_access');
 
   var rec = {
     company: DATA.c,
     registered_name: get('o_regname'),
-    company_number: get('o_cono'),
-    year_end: get('o_yearend'),
     registered_address: get('o_regaddr'),
-    trading_address: get('o_tradeaddr'),
-    trade: get('o_trade'),
+    main_email: get('o_email'),
+    main_phone: get('o_phone'),
     company_utr: get('o_utr'),
-    vat_number: get('o_vatno'),
-    vat_scheme: get('o_vatscheme'),
-    paye_ref: get('o_payeref'),
-    accounts_office_ref: get('o_aoref'),
-    cis_status: get('o_cisrole'),
-    cis_rate: get('o_cisded'),
-    directors: dirs.map(function(d){
-      return d.name + ' | DOB ' + (d.dob||'-') + ' | NI ' + (d.ni||'-') +
-             ' | ' + (d.share||'-') + ' | SA: ' + (d.sa||'-') +
-             ' | ' + (d.utr||'no UTR') + ' | ' + (d.addr||'no address');
-    }).join('\n'),
+    companies_house_auth_code: get('o_auth'),
+    directors: dirs.join('\n\n'),
     previous_accountant: get('o_pafirm'),
     previous_contact: get('o_paname'),
     previous_email: get('o_paemail'),
-    previous_phone: get('o_paphone'),
     clearance_authorised: el('o_clearance').checked ? 'Yes' : 'No',
     software: get('o_software'),
-    subscription_held_by: get('o_subholder'),
-    bank: get('o_bank'),
+    software_access: (access === 'invite') ? 'Will invite us as a user'
+                   : (access === 'login') ? 'Login provided below'
+                   : 'Not applicable',
+    software_username: (access === 'login') ? get('o_user') : '',
+    software_password: (access === 'login') ? get('o_pass') : '',
+    software_asks_for_code: (access === 'login') ? get('o_mfa') : '',
+    government_gateway_account: get('o_gg'),
+    cis_status: get('o_cisrole'),
+    cis_rate: get('o_cisded'),
     notes: get('o_anything'),
     submitted_at: new Date().toISOString(),
     page: 'onboarding'
@@ -1643,6 +1666,14 @@ document.addEventListener('submit', function(e){
     show(el(next));
     el(next).scrollIntoView({behavior:'smooth'});
   });
+});
+
+/* Software access: invite is the default, login boxes only on request. */
+document.addEventListener('change', function(e){
+  if (!e.target || e.target.id !== 'o_access') return;
+  var v = e.target.value;
+  el('o_loginWrap').classList.toggle('hide', v !== 'login');
+  el('o_inviteNote').classList.toggle('hide', v !== 'invite');
 });
 
 document.addEventListener('click', function(e){
