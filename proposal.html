@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Proposal | Expand Accounts</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Varela+Round&family=Montserrat:wght@400;500;600;700&family=Lora:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- ============================================================
+     CONFIG - the only block you need to edit
+     ============================================================ -->
+<script>
+window.PROPOSAL_CONFIG = {
+  /* Where this file lives, used to build the client link */
+  siteBase: "https://check.expandaccounts.co.uk/proposal.html",
+
+  /* The proposal video. Leave "" to hide the video block entirely. */
+  videoUrl:    "proposal-video.mp4",
+  videoPoster: "proposal-poster.jpg",
+
+  /* Booked straight after they sign */
+  onboardingCallUrl: "https://calendly.com/expandaccounts/onboarding-call",
+
+  /* Web3Forms, same account as the other two pages */
+  leadWebhook:  "https://api.web3forms.com/submit",
+  web3formsKey: "2784549c-10f7-4a7e-b695-2d73fe1d3077",
+
+  /* Full engagement letter PDF. Leave "" until you have the file up. */
+  engagementLetterUrl: "",
+
+  /* How long a proposal stays valid */
+  validDays: 14
+};
+</script>
+
+<style>
+:root{
+  --deep:#0d2c14;
+  --deep-2:#14401d;
+  --green:#00BC5B;
+  --green-dark:#00A34F;
+  --gold:#c8a95f;
+  --cream:#faf8f4;
+  --card:#ffffff;
+  --ink:#1b241e;
+  --muted:#5d6b62;
+  --line:#e6e2d9;
+  --radius:18px;
+  --shadow:0 18px 50px rgba(13,44,20,.10);
+  --shadow-lg:0 30px 70px rgba(13,44,20,.16);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:Montserrat,system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--cream);
+  -webkit-font-smoothing:antialiased;
+  line-height:1.6;
+}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:600;line-height:1.2;margin:0}
+a{color:var(--green-dark)}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.hide{display:none !important}
+
+/* ---------- header ---------- */
+/* Light masthead. The logo file has a white background, so it is blended
+   into the cream with multiply and cropped to the artwork. */
+.site-header{
+  background:var(--cream);
+  padding:20px;
+  display:flex;
+  justify-content:center;
+}
+.logo-wrap{
+  width:148px;height:56px;position:relative;overflow:hidden;
+  mix-blend-mode:multiply;
+}
+.logo-wrap img{
+  position:absolute;left:0;top:-21px;width:148px;height:auto;display:block;
+}
+.wordmark{
+  font-family:'Varela Round',sans-serif;color:var(--ink);font-size:21px;letter-spacing:.5px;
+}
+.wordmark b{color:var(--green)}
+
+/* ---------- hero ---------- */
+.hero{
+  background:
+    radial-gradient(1100px 420px at 50% -10%, rgba(0,188,91,.22), transparent 70%),
+    linear-gradient(170deg,var(--deep-2),var(--deep));
+  color:#fff;
+  padding:54px 20px 60px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+}
+.hero:after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:40px;
+  background:var(--cream);
+  clip-path:ellipse(70% 100% at 50% 100%);
+}
+.eyebrow{
+  font-size:11px;letter-spacing:2.4px;text-transform:uppercase;
+  color:var(--gold);font-weight:600;margin-bottom:14px;
+}
+.hero h1{font-size:clamp(28px,5.4vw,42px);color:#fff;margin-bottom:12px}
+.hero .sub{color:rgba(255,255,255,.72);font-size:15px;margin:0}
+.rule{
+  width:52px;height:2px;background:var(--gold);margin:22px auto 0;border-radius:2px;
+}
+
+/* ---------- sections ---------- */
+section{padding:46px 0}
+.section-title{
+  font-size:12px;letter-spacing:2.2px;text-transform:uppercase;
+  color:var(--muted);font-weight:600;margin-bottom:8px;font-family:Montserrat,sans-serif;
+}
+h2{font-size:clamp(22px,4vw,30px);margin-bottom:18px}
+.lede{color:var(--muted);font-size:15.5px;margin:0 0 26px}
+
+/* ---------- video ---------- */
+.video-frame{
+  position:relative;border-radius:var(--radius);overflow:hidden;
+  background:var(--deep);box-shadow:var(--shadow-lg);aspect-ratio:16/9;
+}
+.video-frame video{width:100%;height:100%;display:block;object-fit:cover}
+.video-ph{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  color:rgba(255,255,255,.5);font-size:13px;text-align:center;padding:20px;
+}
+
+/* ---------- included ---------- */
+.inc{display:grid;gap:12px}
+.inc-item{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:16px 18px;display:flex;gap:14px;align-items:flex-start;
+}
+.tick{
+  flex:0 0 22px;width:22px;height:22px;border-radius:50%;
+  background:rgba(0,188,91,.12);display:flex;align-items:center;justify-content:center;margin-top:1px;
+}
+.tick svg{width:13px;height:13px;fill:var(--green-dark)}
+.inc-item b{display:block;font-size:15px;font-weight:600;margin-bottom:2px}
+.inc-item span{color:var(--muted);font-size:13.5px;line-height:1.5}
+
+/* ---------- price ---------- */
+.price-card{
+  background:linear-gradient(170deg,var(--deep-2),var(--deep));
+  color:#fff;border-radius:var(--radius);padding:34px 28px;
+  box-shadow:var(--shadow-lg);text-align:center;
+}
+.price-card .cap{font-size:11px;letter-spacing:2.4px;text-transform:uppercase;color:var(--gold);font-weight:600}
+.price-big{
+  font-family:Lora,serif;font-size:clamp(44px,10vw,64px);font-weight:600;
+  line-height:1;margin:12px 0 4px;color:#fff;
+}
+.price-big small{font-size:18px;font-weight:400;color:rgba(255,255,255,.6);font-family:Montserrat,sans-serif}
+.price-note{color:rgba(255,255,255,.62);font-size:13px;margin:0}
+.breakdown{
+  margin-top:24px;border-top:1px solid rgba(255,255,255,.14);padding-top:18px;text-align:left;
+}
+.price-line{
+  display:flex;justify-content:space-between;gap:16px;
+  font-size:13.5px;color:rgba(255,255,255,.8);padding:7px 0;
+}
+.price-line.total{
+  border-top:1px solid rgba(255,255,255,.14);margin-top:8px;padding-top:14px;
+  color:#fff;font-weight:600;font-size:15px;
+}
+.badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
+.badges span{
+  font-size:11.5px;letter-spacing:.4px;color:rgba(255,255,255,.82);
+  border:1px solid rgba(255,255,255,.2);border-radius:100px;padding:6px 13px;
+}
+
+/* ---------- steps ---------- */
+.steps{counter-reset:s;display:grid;gap:14px}
+.step{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px 18px 58px;position:relative;
+}
+.step:before{
+  counter-increment:s;content:counter(s);
+  position:absolute;left:18px;top:18px;width:26px;height:26px;border-radius:50%;
+  background:var(--deep);color:var(--gold);font-size:12px;font-weight:600;
+  display:flex;align-items:center;justify-content:center;
+}
+.step b{display:block;font-size:15px;margin-bottom:2px}
+.step span{color:var(--muted);font-size:13.5px}
+
+/* ---------- forms ---------- */
+.panel{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px 24px;box-shadow:var(--shadow);
+}
+.field{margin-bottom:16px}
+.field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.field .hint{display:block;font-weight:400;color:var(--muted);font-size:12px;margin-top:-4px;margin-bottom:6px}
+input[type=text],input[type=email],input[type=tel],input[type=number],input[type=date],select,textarea{
+  width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;
+  font-family:inherit;font-size:15px;color:var(--ink);background:#fff;
+}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 3px rgba(0,188,91,.14)}
+textarea{min-height:78px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){.row{grid-template-columns:1fr}}
+.check{display:flex;gap:11px;align-items:flex-start;font-size:13.5px;color:var(--muted);margin:18px 0}
+.check input{margin-top:3px;flex:0 0 auto;width:17px;height:17px;accent-color:var(--green)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;padding:16px 22px;border:0;border-radius:12px;cursor:pointer;
+  background:var(--green);color:#06230f;font-family:inherit;font-size:16px;font-weight:700;
+  box-shadow:0 10px 24px rgba(0,188,91,.3);transition:transform .12s,box-shadow .12s;
+}
+.btn:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(0,188,91,.36)}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);box-shadow:none;font-weight:600}
+.btn.dark{background:var(--deep);color:#fff;box-shadow:none}
+.sig-name{
+  font-family:Lora,serif;font-style:italic;font-size:26px;
+}
+.notice{
+  background:rgba(0,188,91,.07);border:1px solid rgba(0,188,91,.25);
+  border-radius:12px;padding:14px 16px;font-size:13px;color:var(--ink);margin:18px 0;
+}
+.warn{background:#fff8ec;border-color:#f0d9a8}
+.sub-h{font-size:12px;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted);font-weight:600;margin:28px 0 12px;font-family:Montserrat,sans-serif}
+.linkbox{
+  display:flex;gap:8px;align-items:center;background:var(--cream);
+  border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0;
+}
+.linkbox input{border:0;background:transparent;font-size:12.5px;padding:0;color:var(--muted)}
+.linkbox button{
+  flex:0 0 auto;border:0;background:var(--deep);color:#fff;border-radius:8px;
+  padding:8px 14px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;
+}
+footer{
+  background:var(--deep);color:rgba(255,255,255,.5);
+  text-align:center;padding:30px 20px;font-size:12px;margin-top:40px;
+}
+.stamp{
+  background:var(--cream);border:1px dashed var(--line);border-radius:12px;
+  padding:16px 18px;font-size:12.5px;color:var(--muted);margin-top:18px;
+}
+.stamp b{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="logo-wrap">
+    <img src="https://expandaccounts.co.uk/wp-content/uploads/2024/11/Screenshot-2025-11-12-at-14.13.56-1024x791.webp"
+         alt="Expand Accounts, Construction Accountants"
+         onerror="this.parentNode.outerHTML='<div class=\'wordmark\'><b>EXPAND</b> ACCOUNTS</div>'">
+  </div>
+</header>
+
+<!-- =========================================================
+     BUILDER - what Conor sees on the call. No ?p= in the URL.
+     ========================================================= -->
+<div id="builder" class="hide">
+  <div class="hero">
+    <h1>Build a proposal</h1>
+    <div class="rule"></div>
+  </div>
+
+  <div class="wrap">
+    <section>
+      <div class="panel">
+        <div class="sub-h" style="margin-top:0">Who it is for</div>
+        <div class="row">
+          <div class="field">
+            <label for="b_company">Company name</label>
+            <input id="b_company" type="text">
+          </div>
+          <div class="field">
+            <label for="b_contact">First name</label>
+            <input id="b_contact" type="text">
+          </div>
+        </div>
+        <div class="field">
+          <label for="b_email">Email address</label>
+          <input id="b_email" type="email">
+        </div>
+
+        <div class="sub-h">Their numbers</div>
+        <div class="field">
+          <label for="b_band">Annual turnover</label>
+          <select id="b_band"></select>
+        </div>
+        <div class="field" id="b_vat_wrap">
+          <label for="b_vat">VAT registered</label>
+          <select id="b_vat"><option>Yes</option><option>No</option></select>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="b_paye">On payroll <span class="hint">2 included</span></label>
+            <input id="b_paye" type="number" min="0" max="200" value="2">
+          </div>
+          <div class="field">
+            <label for="b_subbies">CIS subbies a month <span class="hint">5 included</span></label>
+            <input id="b_subbies" type="number" min="0" max="300" value="5">
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="b_yearend">Accounting year end <span class="hint">Leave blank if you do not know it yet.</span></label>
+            <input id="b_yearend" type="text">
+          </div>
+          <div class="field">
+            <label for="b_cis">CIS status</label>
+            <select id="b_cis">
+              <option>Contractor</option>
+              <option>Subcontractor</option>
+              <option>Both</option>
+              <option>Neither</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="sub-h">Add ons</div>
+        <div class="field">
+          <label for="b_fd">Finance director pack</label>
+          <select id="b_fd">
+            <option value="none">None</option>
+            <option value="q">Quarterly pack, &pound;1,000 + VAT a quarter</option>
+            <option value="m">Monthly pack, &pound;750 + VAT a month</option>
+          </select>
+        </div>
+        <label class="check">
+          <input id="b_cleanup" type="checkbox">
+          <span>Cleanup project needed. &pound;750 + VAT, one off.</span>
+        </label>
+        <label class="check">
+          <input id="b_lastyear" type="checkbox">
+          <span>Last year's accounts need doing. &pound;2,500 + VAT, one off.</span>
+        </label>
+        <div id="b_adjust_wrap" class="hide" style="text-align:right;margin:-4px 0 10px">
+          <button type="button" id="b_adjust"
+            style="border:0;background:none;padding:2px 4px;cursor:pointer;font-family:inherit;
+                   font-size:11px;color:var(--line);letter-spacing:.3px">Adjust</button>
+        </div>
+        <div class="field hide" id="b_lydisc_wrap">
+          <label for="b_lydisc">Discount on one-off fee, in pounds</label>
+          <input id="b_lydisc" type="number" min="0">
+        </div>
+        <div class="sub-h">Extra lines</div>
+        <div style="display:grid;grid-template-columns:1fr 120px 38px;gap:8px;margin-bottom:6px">
+          <span style="font-size:11px;font-weight:600;color:var(--muted)">Description</span>
+          <span style="font-size:11px;font-weight:600;color:var(--muted)">&pound; a month</span><span></span>
+        </div>
+        <div id="b_lines"></div>
+        <button type="button" class="btn ghost" id="b_addline" style="margin-bottom:6px">Add another line</button>
+
+        <div class="notice" id="b_preview">Fill in the turnover to see the price.</div>
+
+        <button class="btn" id="b_make">Generate the proposal</button>
+
+        <div id="b_out" class="hide">
+          <div class="sub-h">Their link</div>
+          <div class="linkbox">
+            <input id="b_link" type="text" readonly>
+            <button id="b_copy" type="button">Copy</button>
+          </div>
+          <button class="btn dark" id="b_open" style="margin-bottom:10px">Open it now, for screen share</button>
+          <button class="btn ghost" id="b_email" style="margin-bottom:10px">Write the email in Outlook</button>
+          <div id="b_draftWrap" class="hide">
+            <div class="sub-h" style="margin-top:14px">The email</div>
+            <div class="field"><input id="b_subject" type="text" readonly></div>
+            <div class="field"><textarea id="b_body" readonly style="min-height:150px"></textarea></div>
+          </div>
+          <button class="btn ghost" id="b_copyemail">Copy the email instead</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- =========================================================
+     PROPOSAL - what the client sees. ?p=... in the URL.
+     ========================================================= -->
+<div id="proposal" class="hide">
+
+  <div class="hero">
+    <div class="eyebrow" id="p_eyebrow">Proposal</div>
+    <h1 id="p_title">Your proposal</h1>
+    <p class="sub" id="p_sub"></p>
+    <div class="rule"></div>
+  </div>
+
+  <div class="wrap">
+
+    <section id="sec_video">
+      <div class="video-frame" id="p_videoFrame">
+        <div class="video-ph">Video coming shortly</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-title">What you get</div>
+      <h2>Everything, for one fixed monthly fee</h2>
+      <p class="lede">No hourly billing. No surprise invoices for picking up the phone. This is the whole service.</p>
+      <div class="inc" id="p_included"></div>
+    </section>
+
+    <section>
+      <div class="section-title">Your fee</div>
+      <h2>The price</h2>
+      <div class="price-card">
+        <div class="cap">Fixed monthly fee</div>
+        <div class="price-big" id="p_price">&pound;0 <small>+ VAT</small></div>
+        <p class="price-note" id="p_pricenote">Billed monthly by direct debit. No tie-in, cancel with 30 days notice.</p>
+        <div class="breakdown" id="p_breakdown"></div>
+        <div class="badges">
+          <span>Construction only</span>
+          <span>Fixed fee</span>
+          <span>No tie-in</span>
+          <span>Xero and Dext included</span>
+        </div>
+      </div>
+      <div class="stamp" id="p_valid"></div>
+    </section>
+
+    <section>
+      <div class="section-title">What happens next</div>
+      <h2>Three steps and you are on board</h2>
+      <div class="steps">
+        <div class="step"><b>Sign below</b><span>Takes about ten seconds. It confirms the service and the fee, nothing more.</span></div>
+        <div class="step"><b>Fill in your details</b><span>One short form so we can write to your old accountant and register as your agent.</span></div>
+        <div class="step"><b>Book your onboarding call</b><span>Twenty minutes. We get you set up on Xero and Dext and agree what we need from you each month.</span></div>
+      </div>
+    </section>
+
+    <!-- ENGAGEMENT LETTER -->
+    <section id="sec_letter">
+      <div class="section-title">The small print</div>
+      <h2>Your engagement letter</h2>
+      <p class="lede">This is the full agreement, written out for your company and your services. Signing below covers both the fee above and these terms.</p>
+      <div class="panel" style="padding:0;overflow:hidden">
+        <button type="button" id="l_toggle" class="btn ghost" style="border:0;border-radius:0;padding:18px 20px;justify-content:space-between">
+          <span>Read the full engagement letter</span><span id="l_chev">+</span>
+        </button>
+        <div id="l_body" class="hide" style="border-top:1px solid var(--line);padding:24px 22px;max-height:560px;overflow-y:auto"></div>
+      </div>
+    </section>
+
+    <!-- SIGN -->
+    <section id="sec_sign">
+      <div class="section-title">Step one</div>
+      <h2>Accept this proposal</h2>
+      <p class="lede">By signing you are agreeing to the service and the monthly fee set out above, on our standard terms of business.</p>
+      <div class="panel">
+        <form id="signForm">
+          <div class="row">
+            <div class="field">
+              <label for="s_name">Full name</label>
+              <input id="s_name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="s_role">Position</label>
+              <input id="s_role" type="text" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="s_email">Email address</label>
+            <input id="s_email" type="email" autocomplete="email" required>
+          </div>
+
+          <div id="s_preview" class="stamp hide">
+            Signed <span class="sig-name" id="s_sig"></span>
+          </div>
+
+          <label class="check">
+            <input id="s_agree" type="checkbox" required>
+            <span>I confirm I am authorised to act for the company named above. I accept this proposal, the fee shown, and the engagement letter and terms set out above.</span>
+          </label>
+
+          <button class="btn" type="submit" id="s_btn">Accept and continue</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ONBOARDING -->
+    <section id="sec_onboard" class="hide">
+      <div class="section-title">Step two</div>
+      <h2>Your details</h2>
+      <p class="lede">This replaces the long onboarding pack. Only what we actually need. If you do not know something, leave it and we will chase it.</p>
+
+      <div class="notice warn">
+        Please do not put your Government Gateway user ID or password in here, and do not send ID documents through this form. We register as your agent through HMRC's own process and will tell you if we need anything else.
+      </div>
+
+      <div class="panel">
+        <form id="obForm">
+
+          <div class="sub-h" style="margin-top:0">The business</div>
+          <div class="field">
+            <label for="o_regname">Registered company name</label>
+            <input id="o_regname" type="text" required>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="o_cono">Company number</label>
+              <input id="o_cono" type="text">
+            </div>
+            <div class="field">
+              <label for="o_yearend">Year end date</label>
+              <input id="o_yearend" type="text">
+            </div>
+          </div>
+          <div class="field">
+            <label for="o_regaddr">Registered office address</label>
+            <textarea id="o_regaddr"></textarea>
+          </div>
+          <div class="field">
+            <label for="o_tradeaddr">Trading address <span class="hint">Only if different.</span></label>
+            <textarea id="o_tradeaddr"></textarea>
+          </div>
+          <div class="field">
+            <label for="o_trade">What the business does</label>
+            <input id="o_trade" type="text">
+          </div>
+          <div class="field">
+            <label for="o_utr">Company UTR <span class="hint">On any HMRC letter about Corporation Tax.</span></label>
+            <input id="o_utr" type="text">
+          </div>
+
+          <div class="sub-h">VAT, PAYE and CIS</div>
+          <div class="row">
+            <div class="field">
+              <label for="o_vatno">VAT number</label>
+              <input id="o_vatno" type="text">
+            </div>
+            <div class="field">
+              <label for="o_vatscheme">VAT scheme</label>
+              <select id="o_vatscheme">
+                <option>Not registered</option>
+                <option>Standard, accrual</option>
+                <option>Standard, cash accounting</option>
+                <option>Flat rate</option>
+                <option>Not sure</option>
+              </select>
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="o_payeref">PAYE reference</label>
+              <input id="o_payeref" type="text">
+            </div>
+            <div class="field">
+              <label for="o_aoref">Accounts Office reference</label>
+              <input id="o_aoref" type="text">
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="o_cisrole">CIS status</label>
+              <select id="o_cisrole">
+                <option>Contractor only</option>
+                <option>Subcontractor only</option>
+                <option>Both contractor and subcontractor</option>
+                <option>Neither</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="o_cisded">Your CIS deduction rate</label>
+              <select id="o_cisded">
+                <option>Not applicable</option>
+                <option>Gross</option>
+                <option>20 percent</option>
+                <option>30 percent</option>
+                <option>Not sure</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="sub-h">Directors and shareholders</div>
+          <div id="o_dirs"></div>
+          <button type="button" class="btn ghost" id="o_adddir" style="margin-bottom:6px">Add another director</button>
+
+          <div class="sub-h">Your current accountant</div>
+          <div class="row">
+            <div class="field">
+              <label for="o_pafirm">Firm name</label>
+              <input id="o_pafirm" type="text">
+            </div>
+            <div class="field">
+              <label for="o_paname">Contact name</label>
+              <input id="o_paname" type="text">
+            </div>
+          </div>
+          <div class="row">
+            <div class="field">
+              <label for="o_paemail">Email address</label>
+              <input id="o_paemail" type="email">
+            </div>
+            <div class="field">
+              <label for="o_paphone">Phone number</label>
+              <input id="o_paphone" type="tel">
+            </div>
+          </div>
+          <label class="check">
+            <input id="o_clearance" type="checkbox">
+            <span>I authorise Expand Accounts to write to my current accountant for professional clearance and to request my records and tax history.</span>
+          </label>
+
+          <div class="sub-h">Software</div>
+          <div class="row">
+            <div class="field">
+              <label for="o_software">Accounting software</label>
+              <select id="o_software">
+                <option>Xero</option>
+                <option>QuickBooks</option>
+                <option>Sage</option>
+                <option>FreeAgent</option>
+                <option>Spreadsheets</option>
+                <option>Other</option>
+                <option>None</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="o_subholder">Who pays for it</label>
+              <select id="o_subholder">
+                <option>We do</option>
+                <option>Our accountant does</option>
+                <option>Not sure</option>
+                <option>Not applicable</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="o_bank">Business bank <span class="hint">Name of the bank only. Never put account numbers in here.</span></label>
+            <input id="o_bank" type="text">
+          </div>
+          <div class="field">
+            <label for="o_anything">Anything else we should know</label>
+            <textarea id="o_anything"></textarea>
+          </div>
+
+          <button class="btn" type="submit" id="o_btn">Send my details</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- DONE -->
+    <section id="sec_done" class="hide">
+      <div class="section-title">Step three</div>
+      <h2>Book your onboarding call</h2>
+      <p class="lede">That is the paperwork finished. Last thing: grab a slot and we will get you set up.</p>
+      <div class="panel" style="text-align:center">
+        <a class="btn" id="d_book" href="#" target="_blank" rel="noopener">Book the onboarding call</a>
+        <button class="btn ghost" id="d_print" style="margin-top:12px">Save a copy of your signed letter</button>
+        <p style="color:var(--muted);font-size:13px;margin:16px 0 0">A copy of everything has gone to Expand Accounts. We will be in touch either way.</p>
+      </div>
+    </section>
+
+  </div>
+</div>
+
+<div id="broken" class="hide">
+  <div class="wrap">
+    <section style="text-align:center">
+      <h2>This link does not look right</h2>
+      <p class="lede">Give Conor a shout and he will send a fresh one over.</p>
+    </section>
+  </div>
+</div>
+
+<footer>
+  Expand Accounts, Construction Accountants Limited
+</footer>
+<style>
+#l_body{font-size:13.5px;line-height:1.65;color:var(--ink)}
+#l_body h3{font-family:Lora,serif;font-size:17px;margin:26px 0 8px;color:var(--deep-2)}
+#l_body h4{font-family:Montserrat,sans-serif;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted);margin:30px 0 10px;border-top:1px solid var(--line);padding-top:18px}
+#l_body h5{font-size:13.5px;font-weight:600;margin:16px 0 4px}
+#l_body p{margin:0 0 10px}
+#l_body ul,#l_body ol{margin:0 0 12px;padding-left:22px}
+#l_body li{margin-bottom:5px}
+#l_body .addr{color:var(--muted);font-size:12.5px;line-height:1.5}
+#l_body strong{font-weight:600}
+.sigblock{border:1px solid var(--line);border-radius:12px;padding:18px;margin-top:22px;background:var(--cream)}
+.sigblock table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:10px}
+.sigblock td{padding:4px 0;vertical-align:top}
+.sigblock td:first-child{color:var(--muted);width:42%;padding-right:12px}
+@media print{
+  body{background:#fff}
+  .site-header,.hero,#sec_video,#sec_sign,#sec_onboard,#sec_done,.steps,footer,#l_toggle,#builder{display:none !important}
+  #l_body{display:block !important;max-height:none !important;overflow:visible !important;border:0;padding:0}
+  .panel{border:0;box-shadow:none;padding:0}
+  section{padding:10px 0;break-inside:auto}
+}
+</style>
+<script>
+window.FIRM = {
+  name: "Expand Accounts - Construction Accountants Limited",
+  addr: ["59 Providence Lane","Walsall","West Midlands","WS3 2AQ","GB"],
+  body: "Association of Chartered Certified Accountants",
+  principal: "Conor Bentley"
+};
+
+window.buildLetter = function(d, sig){
+  var F = window.FIRM;
+  var M = window.money || function(n){ return '£' + n; };
+  var H = [];
+  function p(t){ H.push('<p>' + t + '</p>'); }
+  function h3(t){ H.push('<h3>' + t + '</h3>'); }
+  function h4(t){ H.push('<h4>' + t + '</h4>'); }
+  function h5(t){ H.push('<h5>' + t + '</h5>'); }
+  function ul(items){ H.push('<ul><li>' + items.join('</li><li>') + '</li></ul>'); }
+  function ol(items){ H.push('<ol><li>' + items.join('</li><li>') + '</li></ol>'); }
+  function esc(s){
+    return String(s === null || s === undefined ? '' : s)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  var MONTHS = ["January","February","March","April","May","June","July",
+                "August","September","October","November","December"];
+  function fd(dt){ return dt.getDate() + ' ' + MONTHS[dt.getMonth()] + ' ' + dt.getFullYear(); }
+
+  var start   = sig ? new Date(sig.at) : new Date();
+  var company = esc(d.c || 'your company');
+  var first   = esc(d.n || 'there');
+  var yearEnd = d.ye ? esc(d.ye) : 'your next accounting year end';
+
+  /* month end of the engagement month, for the payroll schedule */
+  var mEnd = new Date(start.getFullYear(), start.getMonth() + 1, 0);
+  /* next CIS tax month end, always the 5th */
+  var cis5 = new Date(start.getFullYear(), start.getMonth(), 5);
+  if (start.getDate() > 5) cis5 = new Date(start.getFullYear(), start.getMonth() + 1, 5);
+
+  var hasPayroll = (parseInt(d.py,10) || 0) > 0;
+  var hasVat     = (d.v === 'Yes') || (d.b !== "£250k" && d.b !== "Under £250k");
+  var hasCis     = ((parseInt(d.sb,10) || 0) > 0) || (d.cis && d.cis !== 'Neither');
+
+  /* ---------------- COVER LETTER ---------------- */
+  H.push('<p class="addr"><strong>' + esc(F.name) + '</strong></p>');
+  p('The director of ' + company + '<br>' + fd(start) + '<br>Dear ' + first + ',');
+  h3('Engagement Letter');
+  p('Thank you for engaging us to act on your behalf. I will be your main point of contact and will have primary responsibility for this assignment. The manager responsible for the ongoing work will be ' + esc(F.principal) + '.');
+  p('This letter, including the attached schedules of services and our standard terms and conditions, sets out the basis on which we will act. These documents contain the terms on which we will deliver the work for you, so please read them carefully.');
+
+  h3('Who We Are Acting For');
+  p('We are acting for ' + company + ' only. Where you would like us to act for anyone else, such as your spouse, a partnership, another limited company or a group company, we will issue a separate engagement letter.');
+
+  h3('Period of Engagement');
+  p('This engagement will start on ' + fd(start) + '.');
+
+  h3('Scope of Services');
+  var scope = ['Annual accounts','Bookkeeping','CT600 return','Confirmation statement','Bank reconciliation','Tax planning','Self Assessment tax return','WhatsApp and email support'];
+  if (hasPayroll) scope.splice(3, 0, 'Payroll');
+  if (hasVat)     scope.splice(3, 0, 'VAT returns');
+  if (hasCis)     scope.splice(3, 0, 'CIS');
+  if (d.fd === 'm') scope.push('Finance director pack, monthly');
+  if (d.fd === 'q') scope.push('Finance director pack, quarterly');
+  if (d.cu) scope.push('Cleanup project on the opening records');
+  if (d.ly) scope.push('Preparation of the previous year’s accounts');
+  (d.x || []).forEach(function(x){ scope.push(esc(x.l || x)); });
+  ul(scope);
+  p('Full details of the work you have instructed us to carry out are contained in the attached schedules of services. The schedules confirm the scope of services to be provided and each party’s responsibilities in relation to the work. If we agree to carry out additional services, we will provide you with a new or amended engagement letter.');
+  p('Only services listed in the attached schedules are included within the scope of our instructions. If you require additional work, please let us know and we will discuss whether it can be included within the existing scope or requires additional fees.');
+
+  h3('Fees');
+  p('Our fees will be charged in accordance with our proposal and our standard terms and conditions. The agreed fees are:');
+  var feeLines = [M(d.t) + ' per month plus VAT for the services set out in the schedules below'];
+  if (d.q)  feeLines.push(M(d.q) + ' plus VAT each quarter for the finance director pack');
+  if (d.cu) feeLines.push(M(d.cu) + ' plus VAT, one off, for the cleanup project');
+  if (d.ly) feeLines.push(M(d.ly) + ' plus VAT, one off, for the preparation of the previous year’s accounts');
+  if (d.ld) feeLines.push('less a discount of ' + M(d.ld) + ' against the one off fees');
+  ul(feeLines);
+  p('Where we charge a monthly fee, this operates as an ongoing subscription for access to us and to the services included within the agreed scope of work. This means we will make ourselves available to support you with the agreed services on an ongoing basis, rather than charging only for individual tasks completed.');
+  p('As this is a subscription based service, fees are payable on a recurring basis and are not refundable solely because you do not make full use of the services available during any given period. This does not affect any refund rights you may have under applicable law.');
+  p('As part of this ongoing service, we will use reasonable care and skill to carry out our work, keep your agreed tax and accounting affairs up to date, and help you meet relevant filing and payment deadlines, provided you supply the information, records, approvals and responses we reasonably require in good time.');
+  p('Our usual response time to client queries is within one working day. This applies during normal working hours and excludes weekends, bank holidays and periods of annual leave or office closure.');
+
+  h3('Client Responsibilities and Response Times');
+  p('To allow us to carry out our work properly and in line with our internal processes, you agree to provide all information, records, documents, explanations, approvals and responses that we reasonably request from you.');
+  p('Unless otherwise agreed in writing, you agree to respond to our queries within <strong>five working days</strong>. This is important because delays in receiving information may prevent us from completing work on time, meeting filing deadlines or advising you properly.');
+  p('Where information is required from you, we will chase you a maximum of <strong>two times</strong>. After two reminders, any further follow up will be at our discretion, and we will have no contractual obligation to continue chasing for the information.');
+  p('If you do not provide the information or responses we require within the agreed timeframe, we will not be responsible for delays, penalties, interest, missed deadlines, incomplete filings or other consequences <strong>to the extent that they arise from your delay or failure to respond</strong>, rather than any failure on our part to exercise reasonable care and skill.');
+  p('We reserve the right to pause work, revise timescales, charge additional fees where agreed or permitted under our terms, or disengage from the relevant service where we are unable to complete our work due to missing information, delayed responses or lack of cooperation, subject to our applicable professional obligations.');
+
+  h3('Public Statements, Reviews and Reputation Protection');
+  p('You agree not to knowingly publish, communicate or cause to be published any false or materially misleading statements of fact concerning ' + esc(F.name) + ', its directors, employees or services. This applies to Google reviews, social media platforms, online forums, websites and other public communications.');
+  p('You also agree not to impersonate another person, create or use false identities, or instruct, encourage or arrange for third parties to publish false or misleading statements concerning our business.');
+  p('Where we reasonably believe that a published statement contains materially inaccurate factual allegations, we reserve the right to request its correction or removal and to pursue any legal remedies available to us, including damages or injunctive relief where appropriate.');
+
+  h3('Complaints and Dispute Resolution');
+  p('Should you be dissatisfied with any aspect of our services, we encourage you to raise your concerns directly with us, preferably in writing, so that we have an opportunity to investigate the circumstances, review supporting evidence and propose an appropriate resolution.');
+  p('Where a complaint is raised, we will acknowledge it within <strong>one working day</strong> and aim to reach a resolution within <strong>five working days</strong>. Where further investigation is required, we will explain the reasons for the delay and provide an updated timeframe for resolution.');
+  p('Both parties agree to communicate professionally and refrain from harassment, threats or abusive conduct towards the other party’s directors, employees or representatives.');
+
+  h3('Non-Solicitation of Employees');
+  p('During the period of our engagement and for <strong>six months following its termination</strong>, you agree not to directly or indirectly solicit, entice away or induce any employee of ' + esc(F.name) + ' with whom you have had material professional dealings during the engagement to leave their employment for the purpose of working for you or a business associated with you.');
+  p('This restriction applies whether such solicitation is undertaken personally or through another person, company, recruitment agency or intermediary acting on your behalf. This restriction does not prevent employees from independently applying for employment in response to general recruitment advertisements that are not specifically targeted at our employees.');
+  p('Where a breach of this provision occurs, we reserve the right to pursue any legal remedies available to us, including recovery of demonstrable financial losses and injunctive relief where appropriate.');
+
+  h3('Limitation of Liability');
+  p('We specifically draw your attention to our standard terms and conditions and the relevant clause in each schedule of services, which set out the basis on which we limit our liability to you and others. These should be read in conjunction with the relevant paragraph of our standard terms and conditions that excludes liability to third parties. These are important clauses, so please read them carefully.');
+
+  h3('Data Protection, Data Protection Act 2018 and UK GDPR');
+  p('The Data Protection Act 2018 and the UK General Data Protection Regulation set out requirements relating to the processing of personal data. At ' + esc(F.name) + ', we take your privacy and the privacy of the information we process seriously. We will process personal information in accordance with applicable data protection laws and our privacy notice, including where necessary to administer your account and provide the services you have requested. We attach our privacy notice setting out our approach to handling your information.');
+  h5('(a) Continuity Arrangements');
+  p('We have arrangements in place for an alternate to deal with matters in the event of permanent incapacity or illness. This provides protection to you if I become unable to act on your behalf. Where necessary, and subject to applicable confidentiality and data protection requirements, an appointed alternate may have access to relevant information held by us to make initial contact and agree the work to be undertaken during my incapacity. You may choose to appoint an alternative adviser at that stage.');
+  h5('(b) Secure Communications and Transfer of Data');
+  p('We may communicate and transfer information using the following methods:');
+  ul(['Post and hard copy documents','Encrypted emails','Cloud based accounting software','Standard email communications']);
+  p('Where you request or agree to communicate using email that is not encrypted or password protected, you acknowledge the associated security risks. We will take appropriate measures to protect confidential and personal information in accordance with our legal and professional obligations. Subject to applicable law, we will not accept responsibility for losses arising solely from the inherent security risks of communication methods you have requested, where we have exercised reasonable care and complied with our obligations.');
+  p('Please review this engagement letter alongside the attached schedules of services, privacy notice and standard terms and conditions, which together set out the basis of our appointment.');
+  p('Kind regards,<br><strong>' + esc(F.name) + '</strong>');
+
+  /* ---------------- SCHEDULES ---------------- */
+  h4('Annual Accounts, Limited Companies');
+  h5('Responsibilities of directors');
+  p('As director of the company, under the Companies Acts you are responsible for ensuring that the company maintains proper accounting records and you are ultimately responsible for preparing accounts.');
+  p('You undertake to keep records of sales invoices, purchase invoices, receipts and payments, together with any other documents relating to the company’s transactions and activities. It will also be necessary for you to provide a record of stock at the company’s year end.');
+  p('A private company is usually required to file its accounts at Companies House within 9 months of the year end. The company will be liable to fines if it fails to do so. In order to avoid this we will produce statutory accounts, suitable for filing, within the required period, provided all your records are complete and presented to us within five months of the year end, and all our queries are promptly and satisfactorily answered.');
+  p('You will complete all other returns required by law, for example, confirmation statements and notifications of changes in directors and Persons of Significant Control, unless you have asked us specifically to deal with these for you. We shall, of course, be pleased to advise you on these and any other company matters if requested.');
+  h5('Responsibility of the accountants');
+  p('We will prepare the company’s accounts on the basis of the information that is provided to us. We will also draft the accounts in accordance with the provisions of the Companies Act, and related Accounting Standards for approval by the Board.');
+  p('Should our work lead us to conclude that the company is not entitled to exemption from an audit of the accounts, or should we be unable to reach a conclusion on this matter, then we will advise you of this.');
+  p('You have instructed us to prepare your financial statements for the year ended ' + yearEnd + ' and subsequent years. It was agreed that we should carry out the following accounting and other services:');
+  ol(['write up the accounting records of the company insofar as they are incomplete when presented to us;','complete the postings to the nominal ledger; and','prepare the accounts for approval by yourselves.']);
+  p('You agree that you will arrange to:');
+  ol(['keep the records of receipts and balances;','reconcile the balances monthly with the bank statements;','post and balance the purchase and sales ledgers;','extract a detailed list of ledger balances; and','prepare details of the annual stocktaking, including prices and in a form which will enable us to verify the prices readily by reference to suppliers’ invoices.','prepare details of work in progress at the accounting date and make available to us the documents and other information from which the statement is compiled.']);
+  p('You are responsible for the detection of irregularities and fraud. We do not undertake to discover any shortcomings in your systems or any irregularities on the part of your employees or others, although we will advise you of any that we encounter in preparing your accounts, unless prohibited from doing so by the Anti Money Laundering Legislation.');
+  p('We will report that in accordance with your instructions and in order to assist you to fulfil your responsibilities, we have compiled, without carrying out an audit, the accounts from your accounting records and from the information and explanations supplied to us.');
+  p('We have a professional duty to compile accounts which conform with generally accepted accounting principles and which comply with the Companies Acts and applicable accounting standards.');
+
+  h4('Bookkeeping');
+  p('It is agreed that we should carry out the following accounting and other services:');
+  ol(['keep the records of receipts, payments and balances;','reconcile the balances monthly with the bank statements;','post and balance the purchase and sales ledgers;','extract a detailed list of ledger balances;','prepare details of the annual stocktaking and work in progress, suitably priced and extended in a form which will enable us to verify the prices readily by reference to suppliers’ invoices;','complete the postings to the nominal ledger.']);
+  p('You are responsible for the detection of irregularities and fraud. We would emphasise that we cannot undertake to discover any shortcomings in your systems or any irregularities on the part of your employees or others, although we will advise you of any that we encounter.');
+
+  h4('Corporation Tax');
+  p('We will prepare a computation for corporation tax purposes adjusted in accordance with the provisions of the Taxes Acts for ' + yearEnd + ' and all subsequent years. We will also prepare and file the corporation tax return, form CT600, required under the Corporation Tax Self Assessment regulations within 12 months of the year end. The corporation tax return, together with the supporting corporation tax computations, will be sent to you for approval and signature prior to submission to the Inspector of Taxes.');
+  p('You accept that in law a taxpayer cannot contract out of his fiscal responsibilities and that computations and return forms are prepared by us as agent for the company. You also accept that you are legally responsible for making correct returns and for payment of tax on time. If we ask you for information to complete the tax return and it is not provided within the time scale requested, so that the preparation and submission of the return are delayed, we accept no responsibility for any penalty or interest that may arise.');
+  p('We will advise you of the corporation tax payments to which the company will be liable, together with the due date of payment. You must inform us immediately if the company pays or receives any interest, or transfers any asset to any shareholder.');
+  p('Where necessary we will deal with any queries raised by HM Revenue &amp; Customs and negotiate with HM Revenue &amp; Customs on any question of taxation interest or penalties which may arise.');
+  p('Any time we need to spend over and above answering straightforward queries raised by HM Revenue &amp; Customs is additional work for which we will need to charge separately. We will inform you before undertaking any extra work in respect of HM Revenue &amp; Customs enquiries.');
+  p('To enable us to carry out our work you agree:');
+  ol(['to make a full disclosure to us of all sources of income, charges, allowances and capital transactions and to provide full information necessary for dealing with the company’s affairs. We will rely on the information and documents being true, correct and complete;','to respond quickly and fully to our requests for information and to other communications from us;','to provide us with information in sufficient time for the company’s self assessment tax return to be completed and submitted by the due date. In order to do this, we need to receive all relevant information within 5 months of the year end; and','to forward to us on receipt copies of all statements of account, letters and other communications received from HM Revenue &amp; Customs and Companies House to enable us to deal with them as may be necessary within the statutory time limits.','we can approach such third parties as may be appropriate for information that we consider necessary to deal with your affairs and undertake to authorise such third parties to communicate directly with us.']);
+
+  if (hasPayroll) {
+    h4('Payroll Preparation and PAYE');
+    h5('Payroll and year end returns');
+    p('In order for us to prepare your payroll and HMRC payroll returns known as Real Time Information returns we will need the following information from you: personal details of all employees, that is name, NI number and home address, and other data as required by HMRC.');
+    p('Notification of new employees or employees leaving your employment. All P45s received by you.');
+    ul(['If no P45 is received, you are required to provide Starter Check Lists, or equivalent, and pass that information to us for processing.','Notification of any employee who is ill for four or more calendar days, including weekends, bank holidays etc in time for the operation of payroll to enable us to operate statutory sick pay for you.','Notification of any employee who becomes pregnant or who adopts, or whose partner becomes pregnant or adopts. This will enable us to operate statutory maternity, adoption and paternity pay.','Details of any money or benefits made available to employees which arise directly or indirectly from their employment with you or by a third party.','Hours worked, rates of pay, bonuses, the amount of any pension deductions, etc.','Any notice of coding received by you.']);
+    p('Payroll returns must be received by HM Revenue &amp; Customs on or before pay day otherwise significant penalties may be charged. Interest will be charged by HMRC if income tax and National Insurance contributions payments are late or less than indicated by the return.');
+    p('We will assist in the preparation and submission of PAYE returns as required by HMRC and other authorities. However, our appointment as your agent does not absolve the company or its directors from their statutory responsibilities. It is essential that we receive full information from you promptly to enable us to file returns in time to avoid penalties.');
+    p('We will provide a payroll service for the month ended ' + fd(mEnd) + ' and all subsequent months.');
+  }
+
+  if (hasVat) {
+    h4('VAT Returns');
+    p('We will prepare and file your VAT returns for the VAT return period in which this engagement begins and all subsequent VAT returns.');
+    p('We will not be responsible for any penalties or default surcharges arising from the late submission of VAT returns. However, we will endeavour to meet the relevant deadlines if we receive all the company’s VAT records within 14 days of the end of the VAT return period.');
+    p('You will ensure that:');
+    ol(['all relevant VAT records are forwarded to us within 14 days of the end of the VAT return period;','valid VAT invoices are received for all payments where VAT is being reclaimed;','the VAT rating of the goods or services you supply is correct, that is between standard rate, reduced rate, zero rate and exempt supplies;','we are notified in writing of any standard or reduced rate own consumption;','any non business expenditure is clearly marked on supporting invoices;','all supplies made by the business are shown in the records made available to us.']);
+    p('If you deal with your own VAT returns, we will not be responsible for checking the VAT treatment of supplies made, the deductibility of input VAT and the validity of supporting invoices unless specifically requested in writing to make a detailed review, and will charge separately for this work.');
+    p('If you are not VAT registered and VAT registration becomes necessary, we will endeavour to ensure that you register in time provided that:');
+    ul(['you notify us in writing within 14 days of the end of each month of the total value of supplies you have made in that month; and','you notify us immediately in writing if the value of taxable supplies that you will make in the next 30 days is likely to exceed the annual registration limit.']);
+    p('You or, if a company, the company and its directors remain responsible for their VAT returns.');
+    p('There are strict rules and time limits for the submission of returns and substantial penalties may arise if these are not followed. It is therefore essential that we receive full information from you promptly to enable us to ensure that the returns are submitted in time. Returns will be sent to you for approval prior to submission.');
+  }
+
+  if (hasCis) {
+    h4('Subcontractors');
+    p('You have asked us to operate the Construction Industry Scheme for your subcontractors. To do this, we will need the following information from you as soon as the tax month, ending on the 5th of the month, has finished:');
+    ul(['written confirmation that you have checked or verified each new subcontractor with HM Revenue &amp; Customs; and','written confirmation of whether HM Revenue &amp; Customs has advised that the subcontractor should be paid gross or net and if net, what tax rate.']);
+    p('It is your sole responsibility to establish the employment status of each and every one of your subcontractors. We cannot accept any liability in the event that HM Revenue &amp; Customs challenges the employment status of one or more of your subcontractors or be held responsible for any loss or consequential loss as a result of any action or penalty imposed by HM Revenue &amp; Customs.');
+    p('We will only advise on employment status if requested. Advice on employment status is additional work and will result in separate charges. We cannot give any form of guarantee or assurance that HM Revenue &amp; Customs will not challenge the employment status of one or more of your subcontractors.');
+    p('CIS registration may be lost if returns are made late or tax is paid late. It is your sole responsibility to ensure you comply with the Construction Industry Scheme. We cannot be held responsible or liable for financial loss or consequential financial loss if your CIS registration is cancelled for late submission where we have not received all the necessary information as soon as the tax month has finished or for any late payment occurring as a result.');
+    p('We will provide a CIS service for the tax month ended ' + fd(cis5) + ' and all subsequent months.');
+  }
+
+  /* ---------------- PRIVACY NOTICE ---------------- */
+  h4('Privacy Notice');
+  p('<strong>Privacy notice issued by ' + esc(F.name) + '</strong>');
+  h5('Introduction');
+  p('The Data Protection Act 2018 and the UK General Data Protection Regulation impose certain legal obligations in connection with the processing of personal data.');
+  p(esc(F.name) + ' is a controller within the meaning of the UK GDPR. The firm’s contact details are as follows:');
+  H.push('<p class="addr">' + esc(F.name) + '<br>' + F.addr.join('<br>') + '</p>');
+  p('We may amend this privacy notice from time to time. If we do so, we will supply you with and/or otherwise make available to you a copy of the amended privacy notice.');
+  p('Where we act as a processor on behalf of a controller, for example when processing payroll, we provide an additional schedule setting out required information. That additional schedule should be read in conjunction with this privacy notice.');
+  h5('The purposes for which we process personal data');
+  ul(['to enable us to supply professional services to you as our client','to fulfil our obligations under relevant laws in force from time to time, for example the Money Laundering and Terrorist Financing (Amendment) Regulations 2019','to comply with professional obligations to which we are subject as a member of the ' + esc(F.body),'to use in the investigation and/or defence of potential complaints, disciplinary proceedings and legal proceedings','to enable us to invoice you for our services and investigate or address any attendant fee disputes that may have arisen','to contact you about other services we provide which may be of interest to you if you have consented to us doing so']);
+  h5('The legal bases for our intended processing of personal data');
+  ul(['occasionally we will rely on your consent to process your personal data but only if we have contacted you beforehand and asked you to agree;','the processing is necessary for the performance of our contract with you so that we can deliver our services to you;','the processing is necessary for compliance with legal obligations to which we are subject;','the processing is necessary for our legitimate interests, such as investigating and defending legal claims, recovering debts owed to us, keeping our client records up to date and developing our services and growing our business.']);
+  p('If you do not provide the information that we request, we may not be able to provide professional services to you. If this is the case, we will not be able to commence acting or will need to cease to act.');
+  h5('Persons or organisations to whom we may give personal data');
+  ul(['HMRC','any third parties with whom you require or permit us to correspond','subcontractors','an alternate appointed by us in the event of incapacity or death','tax insurance providers','professional indemnity insurers','our professional body, the ' + esc(F.body) + ', and/or the Office of Professional Body Anti Money Laundering Supervisors in relation to practice assurance and/or the requirements of the Money Laundering Regulations','other professional consultants and service providers']);
+  p('If the law allows or requires us to do so, we may share your personal data with the police and law enforcement agencies, courts and tribunals, and the Information Commissioner’s Office.');
+  p('We may need to share your personal data with the third parties identified above in order to comply with our legal obligations, including our legal obligations to you. If you ask us not to share your personal data with such third parties we may need to cease to act.');
+  h5('Transfers of personal data outside the UK');
+  p('Your personal data will be processed in the UK only.');
+  h5('Retention of personal data');
+  p('When acting as a data controller and in accordance with recognised good practice within the tax and accountancy sector we will retain all of our records relating to you as follows:');
+  ul(['where tax returns have been prepared it is our policy to retain information for six years from the end of the tax year to which the information relates','where ad hoc advisory work has been undertaken it is our policy to retain information for six years from the date the business relationship ceased','where we have an ongoing client relationship, data which is needed for more than one year’s tax compliance is retained throughout the period of the relationship, but will be deleted four years after the end of the business relationship unless you as our client ask us to retain it for a longer period.']);
+  p('Our contractual terms provide for the destruction of documents after four years and therefore agreement to the contractual terms is taken as agreement to the retention of records for this period, and to their destruction thereafter.');
+  p('You are responsible for retaining information that we send to you, including details of capital gains base costs and claims and elections submitted, and this will be supplied in the form agreed between us. Documents and records relevant to your tax affairs are required by law to be retained by you as follows:');
+  h5('Individuals, trustees and partnerships');
+  ul(['with trading or rental income: five years and 10 months after the end of the tax year','otherwise: 22 months after the end of the tax year.']);
+  h5('Companies, LLPs and other corporate entities');
+  ul(['six years from the end of the accounting period.']);
+  p('Where we act as a processor as defined in the Data Protection Act 2018, we will delete or return all personal data to the controller as agreed with the controller at the termination of the contract.');
+  h5('Requesting personal data we hold about you, subject access requests');
+  p('You have a right to request access to your personal data that we hold. Such requests are known as subject access requests. Please provide all subject access requests in writing.');
+  p('To help us provide the information you want and deal with your request quickly, you should include enough details to enable us to verify your identity and locate the relevant information, for example your date of birth, previous or other names you have used, your previous addresses in the past five years, personal reference numbers that we may have given you, and what type of information you want to know.');
+  p('The Data Protection Act 2018 requires that we comply with a subject access request promptly and in any event within one month of receipt. There are, however, some circumstances in which the law allows us to refuse to provide access to personal data in response to a subject access request.');
+  p('You can ask someone else to request information on your behalf, for example a friend, relative or solicitor. We must have your authority to respond to a subject access request made on your behalf.');
+  p('Where you are a controller and we act for you as a processor, for example by processing payroll, we will assist you with subject access requests on the same basis as is set out above.');
+  h5('Putting things right, the right to rectification');
+  p('You have a right to obtain the rectification of any inaccurate personal data concerning you that we hold. You also have a right to have any incomplete personal data that we hold about you completed. Should you become aware that any personal data that we hold about you is inaccurate and/or incomplete, please inform us immediately so we can correct and/or complete it.');
+  h5('Deleting your records, the right to erasure');
+  p('In certain circumstances you have a right to have the personal data that we hold about you erased. Further information is available on the ICO website. If you would like your personal data to be erased, please inform us immediately and we will consider your request. In certain circumstances we have the right to refuse to comply with a request for erasure. If applicable, we will supply you with the reasons for refusing your request.');
+  h5('The right to restrict processing and the right to object');
+  p('In certain circumstances you have the right to block or suppress the processing of personal data or to object to the processing of that information. Further information is available on the ICO website. Please inform us immediately if you want us to cease to process your information or you object to processing so that we can consider what action, if any, is appropriate.');
+  h5('Obtaining and reusing personal data, the right to data portability');
+  p('In certain circumstances you have the right to be provided with the personal data that we hold about you in a machine readable format, for example so that the data can easily be provided to a new professional adviser. The right to data portability only applies to personal data an individual has provided to a controller, where the processing is based on the individual’s consent or for the performance of a contract, and when processing is carried out by automated means.');
+  p('We will respond to any data portability requests made to us without undue delay and within one month. We may extend the period by a further two months where the request is complex or a number of requests are received but we will inform you within one month of the receipt of the request and explain why the extension is necessary.');
+  h5('Withdrawal of consent');
+  p('Where you have consented to our processing of your personal data, you have the right to withdraw that consent at any time. Please inform us immediately if you wish to withdraw your consent. Please note that the withdrawal of consent does not affect the lawfulness of earlier processing, and if you withdraw your consent, we may not be able to continue to provide services to you where we have previously relied on your consent to do so. Even if you withdraw your consent, it may remain lawful for us to process your data on another legal basis.');
+  h5('Automated decision making and profiling');
+  p('We do not use automated decision making and profiling in relation to your personal data.');
+  h5('Complaints');
+  p('If you have requested details of the information we hold about you and you are not happy with our response, or you think we have not complied with the UK GDPR or the Data Protection Act 2018 in some other way, you can complain to us using the contact details provided at the start of this notice. If you are not happy with our response, you have a right to lodge a complaint with the ICO.');
+
+  /* ---------------- SIGNATURE ---------------- */
+  if (sig) {
+    H.push('<div class="sigblock">');
+    H.push('<div style="font-size:12px;font-weight:600;color:var(--muted);letter-spacing:1.4px;text-transform:uppercase">Signed By</div>');
+    H.push('<div class="sig-name" style="margin:6px 0 2px">' + esc(sig.name) + '</div>');
+    H.push('<table>' +
+      '<tr><td>Date Signed</td><td>' + esc(sig.local) + '</td></tr>' +
+      '<tr><td>Name</td><td>' + esc(sig.name) + '</td></tr>' +
+      '<tr><td>Position</td><td>' + esc(sig.role) + '</td></tr>' +
+      '<tr><td>Email</td><td>' + esc(sig.email) + '</td></tr>' +
+      '<tr><td>Company</td><td>' + company + '</td></tr>' +
+      '<tr><td>Agreed monthly fee</td><td>' + M(d.t) + ' plus VAT</td></tr>' +
+      (d.q  ? '<tr><td>Quarterly FD pack</td><td>' + M(d.q) + ' plus VAT</td></tr>' : '') +
+      (d.cu ? '<tr><td>Cleanup project</td><td>' + M(d.cu) + ' plus VAT</td></tr>' : '') +
+      (d.ly ? '<tr><td>Previous year accounts</td><td>' + M(d.ly) + ' plus VAT</td></tr>' : '') +
+      (d.ld ? '<tr><td>Discount on one off fees</td><td>- ' + M(d.ld) + '</td></tr>' : '') +
+      '<tr><td>IP Address</td><td>' + esc(sig.ip || 'not recorded') + '</td></tr>' +
+      '<tr><td>Browser User Agent</td><td>' + esc(sig.ua) + '</td></tr>' +
+      '</table>');
+    H.push('</div>');
+  }
+
+  return H.join('');
+};
+</script>
+<script>
+(function(){
+"use strict";
+
+var CFG = window.PROPOSAL_CONFIG;
+
+/* =========================================================
+   PRICING - identical rate card to quote.html. Monthly, ex VAT.
+   ========================================================= */
+var PRICING = {
+  includedPaye:    2,
+  includedSubbies: 5,
+  perExtraPaye:    10,
+  perExtraSubby:   4,
+  bands: {
+    "Under £250k":              { base: 195, vatBase: 225 },
+    "£250k – £500k":  { base: 275 },
+    "£500k – £1m":    { base: 325 }
+  },
+  /* Above a million the fee steps per million of turnover, not per bracket.
+     375 at 1-2m, then +60 for every further million. */
+  baseAtOneMillion: 375,
+  perMillionStep:   60
+};
+(function(){
+  for (var m = 1; m < 10; m++) {
+    PRICING.bands["£" + m + "m – £" + (m + 1) + "m"] =
+      { base: PRICING.baseAtOneMillion + (m - 1) * PRICING.perMillionStep };
+  }
+  PRICING.bands["Over £10m"] = { base: null };
+})();
+var BANDS = Object.keys(PRICING.bands);
+
+function priceFor(a){
+  var band = PRICING.bands[a.band];
+  if (!band) return null;
+  var vatReg = a.vat === 'Yes';
+  var base = (band.base === null) ? null : ((vatReg && band.vatBase) ? band.vatBase : band.base);
+  var paye    = Math.max(0, parseInt(a.paye, 10) || 0);
+  var subbies = Math.max(0, parseInt(a.subbies, 10) || 0);
+  var extraPaye    = Math.max(0, paye - PRICING.includedPaye);
+  var extraSubbies = Math.max(0, subbies - PRICING.includedSubbies);
+  var payrollAdd = extraPaye * PRICING.perExtraPaye;
+  var cisAdd     = extraSubbies * PRICING.perExtraSubby;
+  return {
+    base: base,
+    payrollAdd: payrollAdd,
+    cisAdd: cisAdd,
+    extraPaye: extraPaye,
+    extraSubbies: extraSubbies,
+    paye: paye,
+    subbies: subbies,
+    total: (base === null) ? null : base + payrollAdd + cisAdd
+  };
+}
+function money(n){ return '£' + Number(n).toLocaleString('en-GB'); }
+window.money = money;
+
+/* Fixed fees. The system is strict: these are not negotiated on the call,
+   except the stated discount on last year's accounts. */
+var FEES = {
+  cleanup:   750,
+  lastYear:  2500,
+  fdMonthly: 750,
+  fdQuarter: 1000
+};
+
+/* =========================================================
+   WHAT IS INCLUDED - built from their actual numbers
+   ========================================================= */
+function includedFor(d){
+  var p = priceFor(d) || {};
+  var out = [];
+
+  out.push(["Year end accounts and Corporation Tax",
+            "Full statutory accounts filed at Companies House and your CT600 filed with HMRC. Prepared early, not in the last week."]);
+
+  out.push(["Bookkeeping on Xero, with Dext",
+            "Both subscriptions are included in your fee. Receipts go in by photo, we do the rest."]);
+
+  if (d.vat === 'Yes' || d.band !== "Under £250k") {
+    out.push(["VAT returns, including the reverse charge",
+              "Filed every quarter. We get the domestic reverse charge right, which is where most construction VAT goes wrong."]);
+  }
+
+  if (p.paye > 0) {
+    out.push(["Payroll for " + p.paye + (p.paye === 1 ? " person" : " people"),
+              "Payslips, RTI submissions, auto enrolment and your P60s. Run on time every month."]);
+  }
+
+  if (p.subbies > 0) {
+    out.push(["CIS returns for " + p.subbies + " subcontractor" + (p.subbies === 1 ? "" : "s") + " a month",
+              "Verification, monthly returns to HMRC and statements out to your subbies. No more month end panic."]);
+  }
+
+  out.push(["Your Self Assessment",
+            "Your personal tax return prepared and filed, with your dividends and salary planned around it."]);
+
+  out.push(["Tax planning before your year end",
+            "We sit down two months out, forecast the year and tell you what the bill will be while there is still time to do something about it."]);
+
+  out.push(["A named client manager and unlimited support",
+            "Call, WhatsApp or email. You will not get a bill for asking a question, and you will not wait three days for an answer."]);
+
+  (d.extras || []).forEach(function(x){
+    out.push([(x && x.l) ? x.l : String(x), ""]);
+  });
+
+  return out;
+}
+
+/* =========================================================
+   LINK PAYLOAD
+   ========================================================= */
+function encodePayload(o){
+  var s = JSON.stringify(o);
+  var b = btoa(unescape(encodeURIComponent(s)));
+  return b.replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+function decodePayload(s){
+  try{
+    var b = s.replace(/-/g,'+').replace(/_/g,'/');
+    while (b.length % 4) b += '=';
+    return JSON.parse(decodeURIComponent(escape(atob(b))));
+  }catch(e){ return null; }
+}
+
+function fmtDate(d){
+  var months = ["January","February","March","April","May","June","July",
+                "August","September","October","November","December"];
+  return d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
+}
+
+function el(id){ return document.getElementById(id); }
+function show(node){ node.classList.remove('hide'); }
+function hide(node){ node.classList.add('hide'); }
+
+/* =========================================================
+   BUILDER
+   ========================================================= */
+function readLines(){
+  var out = [];
+  Array.prototype.forEach.call(document.querySelectorAll('#b_lines .lineRow'), function(r){
+    var label = r.querySelector('[data-l]').value.trim();
+    var amt   = parseInt(r.querySelector('[data-a]').value, 10);
+    if (label) out.push({ l: label, a: (isNaN(amt) || amt < 0) ? 0 : amt });
+  });
+  return out;
+}
+
+function addLine(){
+  var r = document.createElement('div');
+  r.className = 'lineRow';
+  r.style.cssText = 'display:grid;grid-template-columns:1fr 120px 38px;gap:8px;margin-bottom:8px;align-items:center';
+  r.innerHTML =
+    '<input type="text" data-l>' +
+    '<input type="number" data-a min="0">' +
+    '<button type="button" class="dropLine" title="Remove" ' +
+      'style="border:1px solid var(--line);background:#fff;border-radius:10px;height:44px;cursor:pointer;' +
+      'font-size:18px;line-height:1;color:var(--muted)">\u00d7</button>';
+  document.getElementById('b_lines').appendChild(r);
+}
+
+function totals(d){
+  var p = priceFor(d);
+  var monthly = p ? p.total : null;
+  if (monthly !== null && d.fd === 'm') monthly += FEES.fdMonthly;
+  if (monthly !== null) {
+    (d.extras || []).forEach(function(x){ monthly += (x.a || 0); });
+  }
+  var quarterly = (d.fd === 'q') ? FEES.fdQuarter : 0;
+  var gross = (d.cleanup ? FEES.cleanup : 0) + (d.lastYear ? FEES.lastYear : 0);
+  var disc  = Math.min(Math.max(0, parseInt(d.lyDiscount, 10) || 0), gross);
+  return {
+    monthly: monthly,
+    quarterly: quarterly,
+    oneOff: gross - disc,
+    discount: disc,
+    hasOneOff: gross > 0
+  };
+}
+
+function initBuilder(){
+  show(el('builder'));
+
+  var sel = el('b_band');
+  BANDS.forEach(function(b){
+    var o = document.createElement('option');
+    o.value = b; o.textContent = b;
+    sel.appendChild(o);
+  });
+  sel.value = "£250k – £500k";
+
+  function readForm(){
+    return {
+      company: el('b_company').value.trim(),
+      contact: el('b_contact').value.trim(),
+      email:   el('b_email').value.trim(),
+      band:    el('b_band').value,
+      vat:     el('b_vat').value,
+      paye:    el('b_paye').value,
+      subbies: el('b_subbies').value,
+      fd:      el('b_fd').value,
+      cleanup: el('b_cleanup').checked,
+      lastYear: el('b_lastyear').checked,
+      lyDiscount: el('b_lydisc').value,
+      yearEnd: el('b_yearend').value.trim(),
+      cis:     el('b_cis').value,
+      extras: readLines()
+    };
+  }
+
+  function refresh(){
+    var d = readForm();
+    el('b_vat_wrap').style.display = (d.band === "\u00a3250k" || d.band === "Under \u00a3250k") ? '' : 'none';
+    var t0 = totals(d);
+    var discOpen = !el('b_lydisc_wrap').classList.contains('hide');
+    el('b_adjust_wrap').classList.toggle('hide', !t0.hasOneOff || discOpen);
+    if (!t0.hasOneOff) {
+      el('b_lydisc_wrap').classList.add('hide');
+      el('b_lydisc').value = '';
+    }
+
+    var t = totals(d);
+    var box = el('b_preview');
+    if (t.monthly === null) {
+      box.innerHTML = 'No price for this band yet. Pick another band.';
+      return;
+    }
+    var txt = '<b>' + money(t.monthly) + ' a month + VAT</b>';
+    if (t.quarterly) txt += '<br>Plus ' + money(t.quarterly) + ' + VAT each quarter, FD pack';
+    if (t.oneOff)    txt += '<br>Plus ' + money(t.oneOff) + ' + VAT one off';
+    box.innerHTML = txt;
+  }
+
+  ['b_company','b_contact','b_email','b_band','b_vat','b_paye','b_subbies','b_yearend','b_cis',
+   'b_fd','b_cleanup','b_lastyear','b_lydisc']
+    .forEach(function(id){
+      el(id).addEventListener('input', refresh);
+      el(id).addEventListener('change', refresh);
+    });
+  el('b_adjust').addEventListener('click', function(){
+    el('b_lydisc_wrap').classList.remove('hide');
+    el('b_adjust_wrap').classList.add('hide');
+    el('b_lydisc').focus();
+  });
+
+  addLine();
+  el('b_addline').addEventListener('click', function(){ addLine(); refresh(); });
+  el('b_lines').addEventListener('input', refresh);
+  el('b_lines').addEventListener('click', function(e){
+    if (e.target && e.target.classList.contains('dropLine')) {
+      var rows = document.querySelectorAll('#b_lines .lineRow');
+      if (rows.length > 1) e.target.parentNode.remove();
+      else {
+        e.target.parentNode.querySelector('[data-l]').value = '';
+        e.target.parentNode.querySelector('[data-a]').value = '';
+      }
+      refresh();
+    }
+  });
+  refresh();
+
+  var currentLink = '';
+  var currentPayload = '';
+
+  el('b_make').addEventListener('click', function(){
+    var d = readForm();
+    if (!d.company) { el('b_company').focus(); return; }
+    var t = totals(d);
+    if (t.monthly === null) { el('b_band').focus(); return; }
+
+    var payload = {
+      c:  d.company,
+      n:  d.contact,
+      e:  d.email,
+      b:  d.band,
+      v:  d.vat,
+      py: parseInt(d.paye, 10) || 0,
+      sb: parseInt(d.subbies, 10) || 0,
+      ye: d.yearEnd,
+      cis: d.cis,
+      t:  t.monthly,
+      q:  t.quarterly,
+      fd: d.fd,
+      cu: d.cleanup ? FEES.cleanup : 0,
+      ly: d.lastYear ? FEES.lastYear : 0,
+      ld: t.discount,
+      x:  d.extras,
+      dt: new Date().toISOString().slice(0,10)
+    };
+
+    currentPayload = encodePayload(payload);
+    currentLink = CFG.siteBase + '?p=' + currentPayload;
+    el('b_link').value = currentLink;
+    show(el('b_out'));
+    el('b_out').scrollIntoView({behavior:'smooth', block:'nearest'});
+  });
+
+  el('b_copy').addEventListener('click', function(){
+    el('b_link').select();
+    try { document.execCommand('copy'); } catch(e){}
+    if (navigator.clipboard) { try { var w = navigator.clipboard.writeText(currentLink); if (w && w['catch']) w['catch'](function(){}); } catch(e){} }
+    this.textContent = 'Copied';
+    var b = this;
+    setTimeout(function(){ b.textContent = 'Copy'; }, 1600);
+  });
+
+  el('b_open').addEventListener('click', function(){
+    if (currentPayload) {
+      window.open(location.href.split('?')[0].split('#')[0] + '?p=' + currentPayload, '_blank');
+    }
+  });
+
+  function draft(){
+    var d = readForm();
+    var first = d.contact || 'there';
+    return {
+      to: d.email,
+      subject: 'Your proposal, ' + (d.company || 'your company'),
+      body:
+        'Hi ' + first + ',\n\n' +
+        'Good to speak today. Here is your proposal.\n\n' +
+        currentLink + '\n\n' +
+        'There is a short video from me at the top, then what is included and the price. ' +
+        'If you are happy, you can accept it straight from that page and book your onboarding call.\n\n' +
+        'Any questions at all, just reply to this.\n\n' +
+        'Conor\n' +
+        'Expand Accounts'
+    };
+  }
+
+  function showDraft(){
+    var e = draft();
+    el('b_subject').value = e.subject;
+    el('b_body').value = e.body;
+    show(el('b_draftWrap'));
+    return e;
+  }
+
+  el('b_email').addEventListener('click', function(){
+    if (!currentLink) return;
+    var e = showDraft();
+    var href = 'mailto:' + encodeURIComponent(e.to) +
+      '?subject=' + encodeURIComponent(e.subject) +
+      '&body=' + encodeURIComponent(e.body);
+    /* A real anchor click is handled far more reliably than setting
+       location.href, which some browsers ignore for mailto. */
+    var a = document.createElement('a');
+    a.href = href;
+    a.style.display = 'none';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function(){ a.parentNode && a.parentNode.removeChild(a); }, 500);
+  });
+
+  el('b_copyemail').addEventListener('click', function(){
+    if (!currentLink) return;
+    var e = showDraft();
+    var txt = e.subject + '\n\n' + e.body;
+    var ta = el('b_body');
+    ta.removeAttribute('readonly');
+    ta.value = txt;
+    ta.select();
+    try { document.execCommand('copy'); } catch(err){}
+    if (navigator.clipboard) { try { var w2 = navigator.clipboard.writeText(txt); if (w2 && w2['catch']) w2['catch'](function(){}); } catch(err){} }
+    ta.value = e.body;
+    ta.setAttribute('readonly','readonly');
+    var btn = this;
+    btn.textContent = 'Copied';
+    setTimeout(function(){ btn.textContent = 'Copy the email instead'; }, 1800);
+  });
+}
+
+/* =========================================================
+   PROPOSAL
+   ========================================================= */
+var DATA = null;
+
+function initProposal(d){
+  DATA = d;
+  show(el('proposal'));
+
+  el('p_eyebrow').textContent = 'Proposal for';
+  el('p_title').textContent = d.c || 'Your company';
+  var made = d.dt ? new Date(d.dt + 'T00:00:00') : new Date();
+  el('p_sub').textContent = (d.n ? 'Prepared for ' + d.n + ', ' : 'Prepared ') + fmtDate(made);
+
+  /* video */
+  if (CFG.videoUrl) {
+    var f = el('p_videoFrame');
+    var v = document.createElement('video');
+    v.setAttribute('playsinline','');
+    v.setAttribute('controls','');
+    v.setAttribute('preload','metadata');
+    if (CFG.videoPoster) v.setAttribute('poster', CFG.videoPoster);
+    v.src = CFG.videoUrl;
+    v.addEventListener('error', function(){ /* placeholder stays visible behind */ });
+    f.appendChild(v);
+  } else {
+    hide(el('sec_video'));
+  }
+
+  /* included */
+  var host = el('p_included');
+  includedFor({band:d.b, vat:d.v, paye:d.py, subbies:d.sb, extras:d.x})
+    .forEach(function(pair){
+      var row = document.createElement('div');
+      row.className = 'inc-item';
+      row.innerHTML =
+        '<span class="tick"><svg viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg></span>' +
+        '<span><b></b><span></span></span>';
+      row.querySelector('b').textContent = pair[0];
+      row.querySelectorAll('span span')[0].textContent = pair[1];
+      host.appendChild(row);
+    });
+
+  /* price */
+  el('p_price').innerHTML = money(d.t) + ' <small>+ VAT</small>';
+  el('p_pricenote').textContent =
+    'Billed monthly by direct debit. No tie-in, cancel with 30 days notice.';
+
+  var bd = el('p_breakdown');
+  function line(label, val){
+    var r = document.createElement('div');
+    r.className = 'price-line';
+    r.innerHTML = '<span></span><span></span>';
+    r.children[0].textContent = label;
+    r.children[1].textContent = val;
+    bd.appendChild(r);
+  }
+  if (d.q || d.cu || d.ly || d.ld) {
+    if (d.q)  line('Finance director pack, each quarter', money(d.q) + ' + VAT');
+    if (d.cu) line('Cleanup project, one off', money(d.cu) + ' + VAT');
+    if (d.ly) line("Last year's accounts, one off", money(d.ly) + ' + VAT');
+    if (d.ld) line('Discount', '- ' + money(d.ld));
+  } else {
+    bd.style.display = 'none';
+  }
+
+  var exp = new Date(made.getTime());
+  exp.setDate(exp.getDate() + (CFG.validDays || 14));
+  el('p_valid').innerHTML = '<b>This price holds until ' + fmtDate(exp) + '.</b> ' +
+    'It is based on ' + d.py + ' on payroll and ' + d.sb + ' subcontractors a month. ' +
+    'If those move a lot we will talk about it rather than quietly change your bill.';
+
+  /* engagement letter, generated from the same payload */
+  el('l_body').innerHTML = window.buildLetter(d, null);
+  el('l_toggle').addEventListener('click', function(){
+    var opened = !el('l_body').classList.toggle('hide');
+    el('l_chev').textContent = opened ? '\u2212' : '+';
+    this.querySelector('span').textContent = opened
+      ? 'Hide the engagement letter'
+      : 'Read the full engagement letter';
+  });
+
+  if (d.e) el('s_email').value = d.e;
+  if (d.n) el('s_name').value = d.n;
+
+  el('s_name').addEventListener('input', function(){
+    var val = this.value.trim();
+    if (val) { show(el('s_preview')); el('s_sig').textContent = val; }
+    else hide(el('s_preview'));
+  });
+
+  buildDirectors();
+  el('d_book').href = CFG.onboardingCallUrl || '#';
+}
+
+/* =========================================================
+   DIRECTOR ROWS
+   ========================================================= */
+var dirCount = 0;
+function buildDirectors(){ addDirector(); }
+function addDirector(){
+  dirCount++;
+  var i = dirCount;
+  var wrap = document.createElement('div');
+  wrap.className = 'dir';
+  wrap.style.cssText = 'border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:12px';
+  wrap.innerHTML =
+    '<div style="font-size:12px;font-weight:600;color:var(--muted);margin-bottom:10px">Director ' + i + '</div>' +
+    '<div class="row">' +
+      '<div class="field"><label>Full name</label><input type="text" data-d="name" autocomplete="off"></div>' +
+      '<div class="field"><label>Date of birth</label><input type="text" data-d="dob"></div>' +
+    '</div>' +
+    '<div class="row">' +
+      '<div class="field"><label>National Insurance number</label><input type="text" data-d="ni"></div>' +
+      '<div class="field"><label>Shareholding</label><input type="text" data-d="share"></div>' +
+    '</div>' +
+    '<div class="field"><label>Home address</label><textarea data-d="addr"></textarea></div>' +
+    '<div class="row">' +
+      '<div class="field"><label>Personal UTR</label><input type="text" data-d="utr"></div>' +
+      '<div class="field"><label>Do we do their tax return</label>' +
+        '<select data-d="sa"><option>Yes</option><option>No</option><option>Not sure</option></select></div>' +
+    '</div>';
+  el('o_dirs').appendChild(wrap);
+}
+
+/* =========================================================
+   SENDING
+   ========================================================= */
+function postToWeb3(subject, payload, done){
+  if (!CFG.leadWebhook) { done(); return; }
+  var fd = new FormData();
+  fd.append('access_key', CFG.web3formsKey);
+  fd.append('subject', subject);
+  fd.append('from_name', 'Expand Accounts proposal');
+  Object.keys(payload).forEach(function(k){
+    var v = payload[k];
+    fd.append(k, (v === null || v === undefined) ? '' : String(v));
+  });
+  var finished = false;
+  function once(){ if (finished) return; finished = true; done(); }
+  fetch(CFG.leadWebhook, { method:'POST', body:fd, keepalive:true })
+    .then(once)['catch'](once);
+  setTimeout(once, 4000);
+}
+
+/* ---- sign ---- */
+document.addEventListener('submit', function(e){
+  if (e.target.id !== 'signForm') return;
+  e.preventDefault();
+  var btn = el('s_btn');
+  btn.disabled = true; btn.textContent = 'One moment...';
+
+  var now = new Date();
+  var SIG = {
+    name:  el('s_name').value.trim(),
+    role:  el('s_role').value.trim(),
+    email: el('s_email').value.trim(),
+    at:    now.toISOString(),
+    local: now.toString(),
+    ua:    navigator.userAgent,
+    ip:    ''
+  };
+
+  var rec = {
+    company: DATA.c,
+    signed_by: SIG.name,
+    position: SIG.role,
+    email: SIG.email,
+    monthly_fee: DATA.t,
+    quarterly_fd_fee: DATA.q || 0,
+    fd_pack: DATA.fd || 'none',
+    cleanup_fee: DATA.cu || 0,
+    last_year_accounts_fee: DATA.ly || 0,
+    last_year_discount: DATA.ld || 0,
+    turnover_band: DATA.b,
+    year_end: DATA.ye || '',
+    payroll: DATA.py,
+    subbies: DATA.sb,
+    cis_status: DATA.cis || '',
+    proposal_date: DATA.dt,
+    accepted_at: SIG.at,
+    accepted_local: SIG.local,
+    timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+    user_agent: SIG.ua,
+    page: 'proposal',
+    proposal_link: location.href
+  };
+
+  var moved = false;
+  function finish(){
+    if (moved) return;
+    moved = true;
+    el('l_body').innerHTML = window.buildLetter(DATA, SIG);
+    rec.ip_address = SIG.ip || 'not recorded';
+    postToWeb3('SIGNED: ' + (DATA.c || 'proposal') + ' at ' + money(DATA.t) + '/mo', rec, function(){
+      hide(el('sec_sign'));
+      show(el('sec_onboard'));
+      el('o_regname').value = DATA.c || '';
+      el('sec_onboard').scrollIntoView({behavior:'smooth'});
+    });
+  }
+
+  /* IP is part of the audit trail, same as BrightManager recorded */
+  try {
+    fetch('https://api.ipify.org?format=json')
+      .then(function(r){ return r.json(); })
+      .then(function(j){ SIG.ip = j.ip || ''; finish(); })['catch'](finish);
+  } catch(e) { finish(); }
+  setTimeout(finish, 2500);
+});
+
+/* ---- onboarding ---- */
+document.addEventListener('submit', function(e){
+  if (e.target.id !== 'obForm') return;
+  e.preventDefault();
+  var btn = el('o_btn');
+  btn.disabled = true; btn.textContent = 'Sending...';
+
+  var dirs = [];
+  Array.prototype.forEach.call(document.querySelectorAll('#o_dirs .dir'), function(w, i){
+    var o = { director: i + 1 };
+    Array.prototype.forEach.call(w.querySelectorAll('[data-d]'), function(f){
+      o[f.getAttribute('data-d')] = f.value.trim();
+    });
+    if (o.name) dirs.push(o);
+  });
+
+  var get = function(id){ var n = el(id); return n ? n.value.trim() : ''; };
+
+  var rec = {
+    company: DATA.c,
+    registered_name: get('o_regname'),
+    company_number: get('o_cono'),
+    year_end: get('o_yearend'),
+    registered_address: get('o_regaddr'),
+    trading_address: get('o_tradeaddr'),
+    trade: get('o_trade'),
+    company_utr: get('o_utr'),
+    vat_number: get('o_vatno'),
+    vat_scheme: get('o_vatscheme'),
+    paye_ref: get('o_payeref'),
+    accounts_office_ref: get('o_aoref'),
+    cis_status: get('o_cisrole'),
+    cis_rate: get('o_cisded'),
+    directors: dirs.map(function(d){
+      return d.name + ' | DOB ' + (d.dob||'-') + ' | NI ' + (d.ni||'-') +
+             ' | ' + (d.share||'-') + ' | SA: ' + (d.sa||'-') +
+             ' | ' + (d.utr||'no UTR') + ' | ' + (d.addr||'no address');
+    }).join('\n'),
+    previous_accountant: get('o_pafirm'),
+    previous_contact: get('o_paname'),
+    previous_email: get('o_paemail'),
+    previous_phone: get('o_paphone'),
+    clearance_authorised: el('o_clearance').checked ? 'Yes' : 'No',
+    software: get('o_software'),
+    subscription_held_by: get('o_subholder'),
+    bank: get('o_bank'),
+    notes: get('o_anything'),
+    submitted_at: new Date().toISOString(),
+    page: 'onboarding'
+  };
+
+  postToWeb3('ONBOARDING: ' + (rec.registered_name || DATA.c || 'new client'), rec, function(){
+    hide(el('sec_onboard'));
+    show(el('sec_done'));
+    el('sec_done').scrollIntoView({behavior:'smooth'});
+  });
+});
+
+document.addEventListener('click', function(e){
+  if (e.target && e.target.id === 'o_adddir') addDirector();
+  if (e.target && e.target.id === 'd_print') { el('l_body').classList.remove('hide'); window.print(); }
+});
+
+/* =========================================================
+   ROUTE
+   ========================================================= */
+var qs = new URLSearchParams(location.search);
+var raw = qs.get('p');
+if (!raw) {
+  initBuilder();
+} else {
+  var d = decodePayload(raw);
+  if (d && d.t) initProposal(d);
+  else show(el('broken'));
+}
+
+})();
+</script>
+</body>
+</html>
