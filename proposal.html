@@ -383,6 +383,23 @@ footer{
         <button type="button" class="btn ghost" id="b_addline" style="margin-bottom:6px">Add another line</button>
 
         <div class="notice" id="b_preview">Fill in the turnover to see the price.</div>
+        <div id="b_fadjust_wrap" style="text-align:right;margin:-4px 0 10px">
+          <button type="button" id="b_fadjust"
+            style="border:0;background:none;padding:2px 4px;cursor:pointer;font-family:inherit;
+                   font-size:11px;color:var(--line);letter-spacing:.3px">Adjust</button>
+        </div>
+        <div id="b_fover_wrap" class="hide">
+          <div class="row">
+            <div class="field">
+              <label for="b_fover">Monthly fee <span class="hint">Replaces the calculated fee.</span></label>
+              <input id="b_fover" type="number" min="0">
+            </div>
+            <div class="field">
+              <label for="b_freason">Reason <span class="hint">Required. Goes on the record.</span></label>
+              <input id="b_freason" type="text">
+            </div>
+          </div>
+        </div>
 
         <button class="btn" id="b_make">Generate the proposal</button>
 
@@ -1165,11 +1182,23 @@ function totals(d){
   if (monthly !== null) {
     (d.extras || []).forEach(function(x){ monthly += (x.a || 0); });
   }
+  /* The override only bites when a reason is given. It replaces the whole
+     monthly figure, so what is typed is what the client pays. */
+  var ov = parseInt(d.feeOverride, 10);
+  var calculated = monthly;
+  var overridden = false;
+  if (monthly !== null && !isNaN(ov) && ov > 0 && d.feeReason) {
+    monthly = ov;
+    overridden = true;
+  }
+
   var quarterly = (d.fd === 'q') ? FEES.fdQuarter : 0;
   var gross = (d.cleanup ? FEES.cleanup : 0) + (d.lastYear ? FEES.lastYear : 0);
   var disc  = Math.min(Math.max(0, parseInt(d.lyDiscount, 10) || 0), gross);
   return {
     monthly: monthly,
+    calculated: calculated,
+    overridden: overridden,
     quarterly: quarterly,
     oneOff: gross - disc,
     discount: disc,
@@ -1196,6 +1225,8 @@ function initBuilder(){
       band:    el('b_band').value,
       vat:     el('b_vat').value,
       payfreq: el('b_payfreq').value,
+      feeOverride: el('b_fover').value,
+      feeReason: el('b_freason').value.trim(),
       paye:    el('b_paye').value,
       subbies: el('b_subbies').value,
       fd:      el('b_fd').value,
@@ -1230,17 +1261,24 @@ function initBuilder(){
       return;
     }
     var txt = '<b>' + money(t.monthly) + ' a month + VAT</b>';
+    if (t.overridden) txt += '<br><span style="color:var(--muted)">Adjusted from ' + money(t.calculated) + '</span>';
     if (t.quarterly) txt += '<br>Plus ' + money(t.quarterly) + ' + VAT each quarter, FD pack';
     if (t.oneOff)    txt += '<br>Plus ' + money(t.oneOff) + ' + VAT one off';
     box.innerHTML = txt;
   }
 
   ['b_company','b_contact','b_email','b_band','b_vat','b_paye','b_subbies','b_yearend','b_cis',
-   'b_payfreq','b_fd','b_cleanup','b_lastyear','b_lydisc']
+   'b_payfreq','b_fover','b_freason','b_fd','b_cleanup','b_lastyear','b_lydisc']
     .forEach(function(id){
       el(id).addEventListener('input', refresh);
       el(id).addEventListener('change', refresh);
     });
+  el('b_fadjust').addEventListener('click', function(){
+    el('b_fover_wrap').classList.remove('hide');
+    el('b_fadjust_wrap').classList.add('hide');
+    el('b_fover').focus();
+  });
+
   el('b_adjust').addEventListener('click', function(){
     el('b_lydisc_wrap').classList.remove('hide');
     el('b_adjust_wrap').classList.add('hide');
@@ -1290,6 +1328,8 @@ function initBuilder(){
       ly: d.lastYear ? FEES.lastYear : 0,
       ld: t.discount,
       x:  d.extras,
+      ov: t.overridden ? t.calculated : 0,
+      orr: t.overridden ? d.feeReason : '',
       dt: new Date().toISOString().slice(0,10)
     };
 
@@ -1598,6 +1638,8 @@ document.addEventListener('submit', function(e){
     position: SIG.role,
     email: SIG.email,
     monthly_fee: DATA.t,
+    fee_adjusted_from: DATA.ov || '',
+    fee_adjustment_reason: DATA.orr || '',
     quarterly_fd_fee: DATA.q || 0,
     fd_pack: DATA.fd || 'none',
     cleanup_fee: DATA.cu || 0,
