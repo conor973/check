@@ -304,17 +304,31 @@ footer{
           <label for="b_band">Annual turnover</label>
           <select id="b_band"></select>
         </div>
-        <div class="field" id="b_vat_wrap">
-          <label for="b_vat">VAT registered</label>
-          <select id="b_vat"><option>Yes</option><option>No</option></select>
+        <div class="row">
+          <div class="field">
+            <label for="b_vat">VAT returns</label>
+            <select id="b_vat">
+              <option>Quarterly</option>
+              <option>Monthly</option>
+              <option>Not registered</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="b_payfreq">Payroll frequency</label>
+            <select id="b_payfreq">
+              <option>Monthly</option>
+              <option>Fortnightly</option>
+              <option>Weekly</option>
+            </select>
+          </div>
         </div>
         <div class="row">
           <div class="field">
-            <label for="b_paye">On payroll <span class="hint">2 included</span></label>
+            <label for="b_paye">On payroll <span class="hint" id="b_payeIncl">5 included</span></label>
             <input id="b_paye" type="number" min="0" max="200" value="2">
           </div>
           <div class="field">
-            <label for="b_subbies">CIS subbies a month <span class="hint">5 included</span></label>
+            <label for="b_subbies">CIS subbies a month <span class="hint" id="b_subIncl">5 included</span></label>
             <input id="b_subbies" type="number" min="0" max="300" value="5">
           </div>
         </div>
@@ -759,7 +773,8 @@ window.buildLetter = function(d, sig){
   if (start.getDate() > 5) cis5 = new Date(start.getFullYear(), start.getMonth() + 1, 5);
 
   var hasPayroll = (parseInt(d.py,10) || 0) > 0;
-  var hasVat     = (d.v === 'Yes') || (d.b !== "£250k" && d.b !== "Under £250k");
+  var hasVat     = (d.v && d.v !== 'Not registered');
+  var vatMonthly = (d.v === 'Monthly');
   var hasCis     = ((parseInt(d.sb,10) || 0) > 0) || (d.cis && d.cis !== 'Neither');
 
   /* ---------------- COVER LETTER ---------------- */
@@ -883,7 +898,8 @@ window.buildLetter = function(d, sig){
 
   if (hasVat) {
     h4('VAT Returns');
-    p('We will prepare and file your VAT returns for the VAT return period in which this engagement begins and all subsequent VAT returns.');
+    p('We will prepare and file your ' + (vatMonthly ? 'monthly' : 'quarterly') +
+      ' VAT returns for the VAT return period in which this engagement begins and all subsequent VAT returns.');
     p('We will not be responsible for any penalties or default surcharges arising from the late submission of VAT returns. However, we will endeavour to meet the relevant deadlines if we receive all the company’s VAT records within 14 days of the end of the VAT return period.');
     p('You will ensure that:');
     ol(['all relevant VAT records are forwarded to us within 14 days of the end of the VAT return period;','valid VAT invoices are received for all payments where VAT is being reclaimed;','the VAT rating of the goods or services you supply is correct, that is between standard rate, reduced rate, zero rate and exempt supplies;','we are notified in writing of any standard or reduced rate own consumption;','any non business expenditure is clearly marked on supporting invoices;','all supplies made by the business are shown in the records made available to us.']);
@@ -991,53 +1007,64 @@ var CFG = window.PROPOSAL_CONFIG;
    PRICING - identical rate card to quote.html. Monthly, ex VAT.
    ========================================================= */
 var PRICING = {
-  includedPaye:    2,
-  includedSubbies: 5,
-  perExtraPaye:    10,
-  perExtraSubby:   4,
+  /* Agreed 14 December 2026. Base is \u00a3285 and +\u00a3100 a band.
+     Each band includes the same number of CIS subbies and payroll heads. */
+  perExtraPaye:       10,
+  perExtraSubby:      4,
+  fortnightlyPayroll: 25,
+  weeklyPayroll:      50,
+  monthlyVat:         150,
   bands: {
-    "Under £250k":              { base: 195, vatBase: 225 },
-    "£250k – £500k":  { base: 275 },
-    "£500k – £1m":    { base: 325 }
-  },
-  /* Above a million the fee steps per million of turnover, not per bracket.
-     375 at 1-2m, then +60 for every further million. */
-  baseAtOneMillion: 375,
-  perMillionStep:   60
-};
-(function(){
-  /* 1-2m through 4-5m step per million, then one open band at the top. */
-  for (var m = 1; m <= 4; m++) {
-    PRICING.bands["£" + m + "m – £" + (m + 1) + "m"] =
-      { base: PRICING.baseAtOneMillion + (m - 1) * PRICING.perMillionStep };
+    "Under \u00a3250k":                { base: 285, incl: 5 },
+    "\u00a3250k \u2013 \u00a3500k":  { base: 385, incl: 5 },
+    "\u00a3500k \u2013 \u00a31m":    { base: 485, incl: 10 },
+    "\u00a31m \u2013 \u00a32m":      { base: 585, incl: 10 },
+    "\u00a32m \u2013 \u00a33m":      { base: 685, incl: 15 },
+    "\u00a33m \u2013 \u00a34m":      { base: 785, incl: 20 },
+    "\u00a34m \u2013 \u00a35m":      { base: 885, incl: 20 },
+    "\u00a35m+":                       { base: 985, incl: 25 }
   }
-  PRICING.bands["£5m+"] =
-    { base: PRICING.baseAtOneMillion + 4 * PRICING.perMillionStep };
-})();
+};
 var BANDS = Object.keys(PRICING.bands);
 
 function priceFor(a){
   var band = PRICING.bands[a.band];
   if (!band) return null;
-  var vatReg = a.vat === 'Yes';
-  var base = (band.base === null) ? null : ((vatReg && band.vatBase) ? band.vatBase : band.base);
+
+  var incl    = band.incl;
   var paye    = Math.max(0, parseInt(a.paye, 10) || 0);
   var subbies = Math.max(0, parseInt(a.subbies, 10) || 0);
-  var extraPaye    = Math.max(0, paye - PRICING.includedPaye);
-  var extraSubbies = Math.max(0, subbies - PRICING.includedSubbies);
-  var payrollAdd = extraPaye * PRICING.perExtraPaye;
-  var cisAdd     = extraSubbies * PRICING.perExtraSubby;
+
+  var extraPaye    = Math.max(0, paye - incl);
+  var extraSubbies = Math.max(0, subbies - incl);
+  var payrollAdd   = extraPaye * PRICING.perExtraPaye;
+  var cisAdd       = extraSubbies * PRICING.perExtraSubby;
+
+  /* Payroll frequency, not headcount, is the real cost driver. No payroll,
+     no surcharge. */
+  var freqAdd = 0;
+  if (paye > 0) {
+    if (a.payfreq === 'Weekly')      freqAdd = PRICING.weeklyPayroll;
+    if (a.payfreq === 'Fortnightly') freqAdd = PRICING.fortnightlyPayroll;
+  }
+
+  var vatAdd = (a.vat === 'Monthly') ? PRICING.monthlyVat : 0;
+
   return {
-    base: base,
+    base: band.base,
+    incl: incl,
     payrollAdd: payrollAdd,
     cisAdd: cisAdd,
+    freqAdd: freqAdd,
+    vatAdd: vatAdd,
     extraPaye: extraPaye,
     extraSubbies: extraSubbies,
     paye: paye,
     subbies: subbies,
-    total: (base === null) ? null : base + payrollAdd + cisAdd
+    total: band.base + payrollAdd + cisAdd + freqAdd + vatAdd
   };
 }
+
 function money(n){ return '£' + Number(n).toLocaleString('en-GB'); }
 window.money = money;
 
@@ -1168,6 +1195,7 @@ function initBuilder(){
       email:   el('b_email').value.trim(),
       band:    el('b_band').value,
       vat:     el('b_vat').value,
+      payfreq: el('b_payfreq').value,
       paye:    el('b_paye').value,
       subbies: el('b_subbies').value,
       fd:      el('b_fd').value,
@@ -1182,7 +1210,11 @@ function initBuilder(){
 
   function refresh(){
     var d = readForm();
-    el('b_vat_wrap').style.display = (d.band === "\u00a3250k" || d.band === "Under \u00a3250k") ? '' : 'none';
+    var bandCfg = PRICING.bands[d.band];
+    if (bandCfg) {
+      el('b_payeIncl').textContent = bandCfg.incl + ' included';
+      el('b_subIncl').textContent  = bandCfg.incl + ' included';
+    }
     var t0 = totals(d);
     var discOpen = !el('b_lydisc_wrap').classList.contains('hide');
     el('b_adjust_wrap').classList.toggle('hide', !t0.hasOneOff || discOpen);
@@ -1204,7 +1236,7 @@ function initBuilder(){
   }
 
   ['b_company','b_contact','b_email','b_band','b_vat','b_paye','b_subbies','b_yearend','b_cis',
-   'b_fd','b_cleanup','b_lastyear','b_lydisc']
+   'b_payfreq','b_fd','b_cleanup','b_lastyear','b_lydisc']
     .forEach(function(id){
       el(id).addEventListener('input', refresh);
       el(id).addEventListener('change', refresh);
@@ -1246,6 +1278,7 @@ function initBuilder(){
       e:  d.email,
       b:  d.band,
       v:  d.vat,
+      pf: d.payfreq,
       py: parseInt(d.paye, 10) || 0,
       sb: parseInt(d.subbies, 10) || 0,
       ye: d.yearEnd,
