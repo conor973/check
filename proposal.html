@@ -619,35 +619,14 @@ footer{
             </select>
           </div>
           <div class="field">
-            <label for="o_access">How would you like us to get access</label>
+            <label for="o_access">How would you like us to get access <span class="hint">We do not need your password. Your client manager will sort access with you.</span></label>
             <select id="o_access">
               <option value="invite">Invite us as a user, we will send you the address</option>
-              <option value="login">We will give you the login</option>
               <option value="none">Not applicable</option>
             </select>
           </div>
           <div id="o_inviteNote" class="notice">
             <span id="o_inviteText">Send us the invite and we will take it from there.</span>
-          </div>
-          <div id="o_loginWrap" class="hide">
-            <div class="row">
-              <div class="field">
-                <label for="o_user">Username or email</label>
-                <input id="o_user" type="text" autocomplete="off">
-              </div>
-              <div class="field">
-                <label for="o_pass">Password</label>
-                <input id="o_pass" type="text" autocomplete="off">
-              </div>
-            </div>
-            <div class="field">
-              <label for="o_mfa">Does it ask you for an authentication code when you log in</label>
-              <select id="o_mfa">
-                <option>No</option>
-                <option>Yes</option>
-                <option>Not sure</option>
-              </select>
-            </div>
           </div>
 
           <div class="sub-h">HMRC</div>
@@ -1313,6 +1292,7 @@ function initBuilder(){
 
   var currentLink = '';
   var currentPayload = '';
+  var notified = {};
 
   el('b_make').addEventListener('click', function(){
     var d = readForm();
@@ -1349,6 +1329,24 @@ function initBuilder(){
     el('b_link').value = currentLink;
     show(el('b_out'));
     el('b_out').scrollIntoView({behavior:'smooth', block:'nearest'});
+
+    /* Tell hello@ a proposal exists, so the sweep can see it. Once per quote. */
+    if (!notified[currentPayload]) {
+      notified[currentPayload] = true;
+      postToWeb3('PROPOSAL: ' + (d.company || 'proposal') + ' at ' + money(t.monthly) + '/mo', {
+        company: d.company,
+        contact: d.contact,
+        email: d.email,
+        monthly_fee: t.monthly,
+        quarterly_fd_fee: t.quarterly,
+        turnover_band: d.band,
+        year_end: d.yearEnd,
+        proposal_date: payload.dt,
+        proposal_link: currentLink,
+        details_link: currentLink + '&d=1',
+        page: 'proposal-sent'
+      }, function(){});
+    }
   });
 
   el('b_dcopy').addEventListener('click', function(){
@@ -1776,12 +1774,7 @@ document.addEventListener('submit', function(e){
     previous_email: get('o_paemail'),
     clearance_authorised: el('o_clearance').checked ? 'Yes' : 'No',
     software: get('o_software'),
-    software_access: (access === 'invite') ? 'Will invite us as a user'
-                   : (access === 'login') ? 'Login provided below'
-                   : 'Not applicable',
-    software_username: (access === 'login') ? get('o_user') : '',
-    software_login_detail: (access === 'login') ? get('o_pass') : '',
-    software_asks_for_code: (access === 'login') ? get('o_mfa') : '',
+    software_access: (access === 'invite') ? 'Will invite us as a user' : 'Not applicable',
     government_gateway_account: get('o_gg'),
     cis_status: get('o_cisrole'),
     cis_rate: get('o_cisded'),
@@ -1824,7 +1817,6 @@ document.addEventListener('submit', function(e){
 document.addEventListener('change', function(e){
   if (!e.target || e.target.id !== 'o_access') return;
   var v = e.target.value;
-  el('o_loginWrap').classList.toggle('hide', v !== 'login');
   el('o_inviteNote').classList.toggle('hide', v !== 'invite');
 });
 
