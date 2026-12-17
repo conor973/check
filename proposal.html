@@ -1651,10 +1651,13 @@ function postToWeb3(subject, payload, done){
     fd.append(k, (v === null || v === undefined) ? '' : String(v));
   });
   var finished = false;
-  function once(){ if (finished) return; finished = true; done(); }
+  function once(err){ if (finished) return; finished = true; done(err || null); }
   fetch(CFG.leadWebhook, { method:'POST', body:fd, keepalive:true })
-    .then(once)['catch'](once);
-  setTimeout(once, 4000);
+    .then(function(r){
+      if (r && r.ok === false) { once('rejected (' + r.status + ')'); return; }
+      once();
+    })['catch'](function(){ once(); });
+  setTimeout(function(){ once(); }, 4000);
 }
 
 /* ---- sign ---- */
@@ -1777,7 +1780,7 @@ document.addEventListener('submit', function(e){
                    : (access === 'login') ? 'Login provided below'
                    : 'Not applicable',
     software_username: (access === 'login') ? get('o_user') : '',
-    software_password: (access === 'login') ? get('o_pass') : '',
+    software_login_detail: (access === 'login') ? get('o_pass') : '',
     software_asks_for_code: (access === 'login') ? get('o_mfa') : '',
     government_gateway_account: get('o_gg'),
     cis_status: get('o_cisrole'),
@@ -1787,7 +1790,19 @@ document.addEventListener('submit', function(e){
     page: 'onboarding'
   };
 
-  postToWeb3('ONBOARDING: ' + (rec.registered_name || DATA.c || 'new client'), rec, function(){
+  postToWeb3('ONBOARDING: ' + (rec.registered_name || DATA.c || 'new client'), rec, function(err){
+    if (err) {
+      btn.disabled = false; btn.textContent = 'Send my details';
+      var warn = el('o_err');
+      if (!warn) {
+        warn = document.createElement('p');
+        warn.id = 'o_err';
+        warn.style.cssText = 'color:#b00020;font-weight:600;margin-top:10px';
+        btn.parentNode.appendChild(warn);
+      }
+      warn.textContent = 'That did not send (' + err + '). Please tell us and we will take the details another way.';
+      return;
+    }
     hide(el('sec_onboard'));
     if (DETAILS_ONLY) {
       el('sec_done').querySelector('h2').textContent = 'Thank you';
