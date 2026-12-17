@@ -421,7 +421,12 @@ footer{
             <div class="field"><input id="b_subject" type="text" readonly></div>
             <div class="field"><textarea id="b_body" readonly style="min-height:150px"></textarea></div>
           </div>
-          <button class="btn ghost" id="b_copyemail">Copy the email instead</button>
+          <button class="btn ghost" id="b_copyemail" style="margin-bottom:14px">Copy the email instead</button>
+          <div class="sub-h">Details form, to send later</div>
+          <div class="linkbox">
+            <input id="b_dlink" type="text" readonly>
+            <button id="b_dcopy" type="button">Copy</button>
+          </div>
         </div>
       </div>
     </section>
@@ -448,7 +453,7 @@ footer{
       </div>
     </section>
 
-    <section>
+    <section id="sec_included">
       <div class="section-title">What you get</div>
       <h2>Everything, for one fixed monthly fee</h2>
       <p class="lede">No hourly billing. No surprise invoices for picking up the phone. This is the whole service.</p>
@@ -460,7 +465,7 @@ footer{
       <div class="inc" id="p_benefits"></div>
     </section>
 
-    <section>
+    <section id="sec_price">
       <div class="section-title">Your fee</div>
       <h2>The price</h2>
       <div class="price-card">
@@ -478,7 +483,7 @@ footer{
       <div class="stamp" id="p_valid"></div>
     </section>
 
-    <section>
+    <section id="sec_steps">
       <div class="section-title">What happens next</div>
       <h2>Three steps and you are on board</h2>
       <div class="steps">
@@ -685,6 +690,11 @@ footer{
           </div>
 
           <button class="btn" type="submit" id="o_btn">Send my details</button>
+          <div style="text-align:center;margin-top:12px">
+            <button type="button" id="o_skip"
+              style="border:0;background:none;padding:4px;cursor:pointer;font-family:inherit;
+                     font-size:12.5px;color:var(--muted);text-decoration:underline">Not got these to hand? Do it later</button>
+          </div>
         </form>
       </div>
     </section>
@@ -1335,9 +1345,20 @@ function initBuilder(){
 
     currentPayload = encodePayload(payload);
     currentLink = CFG.siteBase + '?p=' + currentPayload;
+    el('b_dlink').value = currentLink + '&d=1';
     el('b_link').value = currentLink;
     show(el('b_out'));
     el('b_out').scrollIntoView({behavior:'smooth', block:'nearest'});
+  });
+
+  el('b_dcopy').addEventListener('click', function(){
+    var f = el('b_dlink');
+    f.select();
+    try { document.execCommand('copy'); } catch(e){}
+    if (navigator.clipboard) { try { var w3 = navigator.clipboard.writeText(f.value); if (w3 && w3['catch']) w3['catch'](function(){}); } catch(e){} }
+    this.textContent = 'Copied';
+    var btn = this;
+    setTimeout(function(){ btn.textContent = 'Copy'; }, 1600);
   });
 
   el('b_copy').addEventListener('click', function(){
@@ -1429,6 +1450,7 @@ function initBuilder(){
    PROPOSAL
    ========================================================= */
 var DATA = null;
+var DETAILS_ONLY = false;
 
 function initProposal(d){
   DATA = d;
@@ -1546,6 +1568,27 @@ function initProposal(d){
     Array.prototype.forEach.call(heads, function(x){
       if (x.textContent.indexOf('Three steps') === 0) x.textContent = 'Two steps and you are on board';
     });
+  }
+}
+
+function initDetails(d){
+  DATA = d;
+  DETAILS_ONLY = true;
+  show(el('proposal'));
+
+  ['sec_video','sec_included','sec_price','sec_steps','sec_letter','sec_sign'].forEach(function(id){
+    var n = el(id); if (n) hide(n);
+  });
+
+  el('p_eyebrow').textContent = 'Your details';
+  el('p_title').textContent = d.c || 'Your company';
+  el('p_sub').textContent = 'A few things we need to get you set up';
+
+  show(el('sec_onboard'));
+  el('o_regname').value = d.c || '';
+  buildDirectors();
+  if (CFG.inviteEmail) {
+    el('o_inviteText').textContent = 'Invite ' + CFG.inviteEmail + ' as a user and we will take it from there.';
   }
 }
 
@@ -1746,6 +1789,16 @@ document.addEventListener('submit', function(e){
 
   postToWeb3('ONBOARDING: ' + (rec.registered_name || DATA.c || 'new client'), rec, function(){
     hide(el('sec_onboard'));
+    if (DETAILS_ONLY) {
+      el('sec_done').querySelector('h2').textContent = 'Thank you';
+      el('sec_done').querySelector('.lede').textContent =
+        'That is everything we needed. Your client manager will be in touch.';
+      el('sec_done').querySelector('.section-title').textContent = 'All done';
+      hide(el('d_print'));
+      show(el('sec_done'));
+      el('sec_done').scrollIntoView({behavior:'smooth'});
+      return;
+    }
     var next = CFG.directDebitUrl ? 'sec_dd' : 'sec_done';
     show(el(next));
     el(next).scrollIntoView({behavior:'smooth'});
@@ -1761,6 +1814,13 @@ document.addEventListener('change', function(e){
 });
 
 document.addEventListener('click', function(e){
+  if (e.target && e.target.id === 'o_skip') {
+    hide(el('sec_onboard'));
+    var nxt = CFG.directDebitUrl ? 'sec_dd' : 'sec_done';
+    show(el(nxt));
+    el(nxt).scrollIntoView({behavior:'smooth'});
+    return;
+  }
   if (e.target && e.target.id === 'o_adddir') addDirector();
   if (e.target && e.target.id === 'd_print') { el('l_body').classList.remove('hide'); window.print(); }
 });
@@ -1774,7 +1834,10 @@ if (!raw) {
   initBuilder();
 } else {
   var d = decodePayload(raw);
-  if (d && d.t) initProposal(d);
+  if (d && d.t) {
+    if (qs.get('d') === '1') initDetails(d);
+    else initProposal(d);
+  }
   else show(el('broken'));
 }
 
