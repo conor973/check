@@ -471,7 +471,7 @@ footer{
       <div class="price-card">
         <div class="cap">Fixed monthly fee</div>
         <div class="price-big" id="p_price">&pound;0 <small>+ VAT</small></div>
-        <p class="price-note" id="p_pricenote">Billed monthly by direct debit. No tie-in, cancel with 30 days notice.</p>
+        <p class="price-note" id="p_pricenote">Billed monthly by direct debit. No tie-in, cancel without notice.</p>
         <div class="breakdown" id="p_breakdown"></div>
         <div class="badges">
           <span>Construction only</span>
@@ -1497,7 +1497,7 @@ function initProposal(d){
   /* price */
   el('p_price').innerHTML = money(d.t) + ' <small>+ VAT</small>';
   el('p_pricenote').textContent =
-    'Billed monthly by direct debit. No tie-in, cancel with 30 days notice.';
+    'Billed monthly by direct debit. No tie-in, cancel without notice.';
 
   var bd = el('p_breakdown');
   function line(label, val){
